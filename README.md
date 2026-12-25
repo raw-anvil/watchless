@@ -2,31 +2,26 @@
 
 **Turn a video into notes you can skim.** Watchless pairs real frames with what the speaker said at that moment. Your agent delivers one HTML file you can read offline.
 
-[한국어](README.ko.md) · [Read the sample](examples/queue/README.en.md) · [Install](#install) · [CLI reference](docs/usage.md)
+**[▶ Try the 8-second demo](https://raw-anvil.github.io/watchless/)** · [Open the HTML notes](https://raw-anvil.github.io/watchless/examples/queue/index.en.html) · [Install](#install) · [한국어](README.ko.md)
 
-### From video to notes in two scenes
+### Click a frame to read that chapter
 
-[Download the 8-second MP4](examples/queue/talk.mp4?raw=true) · [Read the notes](examples/queue/README.en.md) · [Download the HTML](examples/queue/index.en.html?raw=true)
+[Source MP4](https://raw-anvil.github.io/watchless/examples/queue/talk.mp4) · [Markdown](examples/queue/README.en.md) · [CLI reference](docs/usage.md)
 
-| 00:00 · Waiting for orders | 00:05 · Full queue |
+<!-- demo:start -->
+| 00:00 · Waiting for orders | 00:05 · Handling a full queue |
 | --- | --- |
-| ![Empty queue](examples/queue/assets/0001.webp) | ![Full queue](examples/queue/assets/0002.webp) |
-| Three workers are waiting for orders. | The speaker recommends slowing incoming requests to prevent delays. |
+| [![All eight slots are empty.](examples/queue/assets/0001.webp)](https://raw-anvil.github.io/watchless/examples/queue/index.en.html#c1) | [![All eight slots are occupied. The slide now reads “slow down requests”.](examples/queue/assets/0002.webp)](https://raw-anvil.github.io/watchless/examples/queue/index.en.html#c2) |
+| Three workers are waiting for work. | When the queue fills up, the speaker recommends slowing incoming requests. |
+<!-- demo:end -->
 
 Whisper heard “Q”. The slide says “Queue”. The notes use the visual clue and keep the original transcript available in the HTML.
-
-<details>
-<summary>Preview the offline HTML</summary>
-
-[![Watchless notes showing a queue diagram, a linked takeaway and two points from the narration](examples/preview.en.png)](examples/queue/README.en.md)
-
-</details>
 
 ## Install
 
 You’ll need [Node.js](https://nodejs.org/), [uv](https://docs.astral.sh/uv/) and an agent that can inspect images. For YouTube, add [Deno](https://deno.com/) to your path.
 
-Run the install command for your agent in your project. Download the MP4 above as `talk.mp4` into that project and start a new session.
+Run the install command for your agent in your project. Save the source MP4 from the [demo](https://raw-anvil.github.io/watchless/) as `talk.mp4` into that project and start a new session.
 
 ### Codex
 

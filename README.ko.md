@@ -2,31 +2,26 @@
 
 **영상에서 다시 보고 싶은 장면을 글로 찾아보세요.** 실제 영상에서 뽑은 화면과 그때 발표자가 한 말을 나란히 정리합니다. 결과물은 오프라인에서도 열리는 HTML 파일 한 개입니다.
 
-[English](README.md) · [예시 읽기](examples/queue/README.md) · [설치](#설치) · [CLI 사용법](docs/usage.md)
+**[▶ 8초 데모 체험하기](https://raw-anvil.github.io/watchless/?lang=ko)** · [HTML 결과 열기](https://raw-anvil.github.io/watchless/examples/queue/index.html) · [설치](#설치) · [English](README.md)
 
-### 8초 영상으로 보는 예시
+### 화면을 누르면 해당 장면의 노트가 열립니다
 
-[원본 영상 받기 · MP4](examples/queue/talk.mp4?raw=true) · [요약 읽기](examples/queue/README.md) · [HTML 받기](examples/queue/index.html?raw=true)
+[원본 MP4](https://raw-anvil.github.io/watchless/examples/queue/talk.mp4) · [Markdown](examples/queue/README.md) · [CLI 사용법](docs/usage.md)
 
-| 00:00 · 주문 대기 | 00:05 · 대기열 포화 |
+<!-- demo:start -->
+| 00:00 · 주문을 기다리는 작업자 | 00:05 · 대기열이 찼을 때의 대응 |
 | --- | --- |
-| ![빈 대기열](examples/queue/assets/0001.webp) | ![가득 찬 대기열](examples/queue/assets/0002.webp) |
-| 작업자 세 명이 새 주문을 기다립니다. | 발표자는 처리 지연을 막기 위해 새 요청을 받는 속도를 낮추자고 제안합니다. |
+| [![대기열의 여덟 칸이 비어 있고, 작업자 세 명이 대기 중이다.](examples/queue/assets/0001.webp)](https://raw-anvil.github.io/watchless/examples/queue/index.html#c1) | [![모든 칸이 채워지고 ‘slow down requests’라는 안내가 나타난다.](examples/queue/assets/0002.webp)](https://raw-anvil.github.io/watchless/examples/queue/index.html#c2) |
+| 작업자 세 명이 새 주문을 기다린다. | 대기열이 가득 차면 새 요청을 받는 속도를 낮춘다. |
+<!-- demo:end -->
 
 Whisper가 ‘Q’라고 받아쓴 단어를 화면과 대조해 ‘대기열’로 정리했습니다. 원래 전사문은 HTML에서 펼쳐 볼 수 있습니다.
-
-<details>
-<summary>HTML 결과 화면 보기</summary>
-
-[![대기열 그림과 발표자의 설명, 해당 장면으로 연결되는 핵심 요약](examples/preview.png)](examples/queue/README.md)
-
-</details>
 
 ## 설치
 
 [Node.js](https://nodejs.org/)와 [uv](https://docs.astral.sh/uv/), 이미지를 읽을 수 있는 에이전트가 필요합니다. YouTube 영상을 처리하려면 [Deno](https://deno.com/)도 설치하세요.
 
-프로젝트 폴더에서 사용하는 도구에 맞는 명령을 실행하세요. 위 영상을 같은 폴더에 `talk.mp4`로 저장한 뒤 새 세션에서 예시를 실행하세요.
+프로젝트 폴더에서 사용하는 도구에 맞는 명령을 실행하세요. [데모](https://raw-anvil.github.io/watchless/?lang=ko)의 원본 MP4를 같은 폴더에 `talk.mp4`로 저장한 뒤 새 세션에서 예시를 실행하세요.
 
 ### Codex
 

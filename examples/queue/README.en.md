@@ -4,7 +4,7 @@ The demo follows an order queue from empty to full.
 
 - [00:00:04](#c2) When the queue fills up, the speaker recommends slowing incoming requests.
 
-## 00:00:00 · Waiting for orders
+## [00:00:00](https://raw-anvil.github.io/watchless/examples/queue/talk.mp4#t=0) · Waiting for orders
 
 ![All eight slots are empty.](assets/0001.webp)
 
@@ -21,7 +21,7 @@ The demo follows an order queue from empty to full.
 
 <a id="c2"></a>
 
-## 00:00:04 · Handling a full queue
+## [00:00:04](https://raw-anvil.github.io/watchless/examples/queue/talk.mp4#t=4) · Handling a full queue
 
 ![All eight slots are occupied. The slide now reads “slow down requests”.](assets/0002.webp)
 

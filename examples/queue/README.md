@@ -4,7 +4,7 @@
 
 - [00:00:04](#c2) 대기열이 가득 차면 새 요청을 받는 속도를 낮춘다.
 
-## 00:00:00 · 주문을 기다리는 작업자
+## [00:00:00](https://raw-anvil.github.io/watchless/examples/queue/talk.mp4#t=0) · 주문을 기다리는 작업자
 
 ![대기열의 여덟 칸이 비어 있고, 작업자 세 명이 대기 중이다.](assets/0001.webp)
 
@@ -21,7 +21,7 @@
 
 <a id="c2"></a>
 
-## 00:00:04 · 대기열이 찼을 때의 대응
+## [00:00:04](https://raw-anvil.github.io/watchless/examples/queue/talk.mp4#t=4) · 대기열이 찼을 때의 대응
 
 ![모든 칸이 채워지고 ‘slow down requests’라는 안내가 나타난다.](assets/0002.webp)
 

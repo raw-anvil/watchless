@@ -27,9 +27,10 @@ Live streams and DRM-protected recordings are unsupported. Hosts may block reque
 
 ## Finding a player on a web page
 
-Direct sources go to yt-dlp. Unknown sites are scanned for media hints, then the generic extractor can try the page itself. A discovered URL is a candidate, not a playback guarantee. For a JavaScript app, add `--browser` to each command:
+Direct sources go to yt-dlp. Unknown sites are scanned for media hints, then the generic extractor can try the page itself. A discovered URL is a candidate, not a playback guarantee. For a JavaScript app, set `PAGE` to the public page URL and add `--browser` to each command. Check the list before choosing an item.
 
 ```sh
+PAGE='https://d2.naver.com/news/9972986'
 uv run --python 3.11 scripts/watchless.py list "$PAGE" --browser
 uv run --python 3.11 scripts/watchless.py probe "$PAGE" --browser --item 1
 uv run --python 3.11 scripts/watchless.py prepare "$PAGE" --browser --item 1 -o watchless-notes
@@ -52,16 +53,16 @@ For a local recording, replace the URL with a path and omit `--item`. Use `--mod
 
 ## Refresh the examples
 
-The [queue demo](../examples/queue/) uses two frames from an eight-second test recording and one local Whisper transcript. Both languages share the same evidence. Whisper heard “Q” where the slide reads “queue”. The notes use the slide to resolve the ambiguity and keep the transcript intact.
+The [live demo](https://raw-anvil.github.io/watchless/) uses two frames from an eight-second test recording and one local Whisper transcript. Both languages share the same evidence. Whisper heard “Q” where the slide reads “queue”. The notes use the slide to resolve the ambiguity and keep the transcript intact.
 
-Edit `chapters.json` (Korean) or `chapters.en.json` (English), then run from the repository root with Chrome installed.
+Edit `chapters.json` (Korean) or `chapters.en.json` (English), then run from the repository root.
 
 ```sh
-uv run --python 3.11 --with playwright scripts/refresh_examples.py
+python3 scripts/refresh_examples.py
 python3 scripts/refresh_examples.py --check
 ```
 
-The first command rebuilds both HTML files, Markdown examples and screenshots. The second checks HTML and Markdown without a browser. Screenshot pixels vary by platform and fonts.
+The first command rebuilds both README tables, HTML notes and Markdown examples. The second compares them with the committed files. The live demo reads the same chapter JSON. To preview it, run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and open the local server in a browser.
 
 ## Tests
 
@@ -69,6 +70,6 @@ The first command rebuilds both HTML files, Markdown examples and screenshots. T
 uv run --python 3.11 --with av,beautifulsoup4,imageio-ffmpeg,numpy,pillow,yt-dlp python -m unittest discover -s tests -v
 ```
 
-The tests generate a small video locally and cover source discovery, frame timing, deduplication, safe rendering and invalid chapter selection. They do not need model weights or live video services.
+The tests generate a small video locally and cover source discovery, frame timing, deduplication, safe rendering, invalid chapter selection, README links and chapter anchors. They do not need model weights or live video services.
 
 For a local frame selection benchmark run `uv run --with av,numpy,pillow python tests/benchmark.py clip.mp4`. It measures three passes with one-second sampling, reports the median and prints selected times. Peak RSS is for the whole process. This excludes fetching, speech recognition and agent review.

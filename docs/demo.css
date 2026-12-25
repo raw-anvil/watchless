@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+body {
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 5vw 3rem;
+  background: #faf9f5;
+  color: #142f33;
+  font: 16px/1.55 system-ui, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+header, nav, footer { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
+header { border-bottom: 1px solid #cdd6cd; padding: 1.35rem 0; }
+strong { font-size: 21px; letter-spacing: -.04em; margin-right: auto; }
+strong span, h2, a, #share { color: #106655; }
+h1, h2 { font-size: clamp(1.8rem, 5.6vw, 4rem); margin: 0; line-height: 1.13; letter-spacing: -.05em; }
+h1 { margin-top: clamp(2rem, 6vw, 4rem); }
+p { color: #51625f; margin: 1rem 0 2rem; }
+.demo { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.5rem; align-items: center; }
+video { width: 100%; border-radius: 14px; aspect-ratio: 16/9; background: #112f34; }
+button { color: inherit; font: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
+#chapters { display: grid; gap: .75rem; }
+#chapters button { text-align: left; padding: 1rem; border: 1px solid #cdd6cd; border-radius: 12px; }
+#chapters button[aria-current=true] { background: #e2f1e8; border-color: #24705e; }
+#chapters button:hover { border-color: #24705e; }
+time { font: bold 13px monospace; color: #106655; margin-right: .7rem; }
+#chapters span { display: block; font-size: .95rem; margin-top: .35rem; }
+nav { margin: 1.5rem 0 2.5rem; }
+a, #share { text-underline-offset: .25em; font-weight: 600; font-size: .9rem; }
+.primary { color: white; background: #106655; padding: .7em 1em; border-radius: 8px; text-decoration: none; }
+footer { border-top: 1px solid #cdd6cd; padding-top: 1.25rem; justify-content: space-between; }
+@media (max-width: 760px) {
+  .demo { grid-template-columns: 1fr; gap: 1rem; }
+  header, nav, footer { gap: .85rem; }
+  p { margin-bottom: 1.25rem; }
+}
