@@ -63,6 +63,17 @@ class Watchless(unittest.TestCase):
             self.assertTrue((folder / "sheet-001.jpg").exists())
             self.assertAlmostEqual(duration, 8, places=1)
 
+    def test_invalid_notes(self):
+        for data in (
+            {"points": "text"},
+            {"points": [" "]},
+            {"points": [1]},
+            {"points": []},
+            {"summary": "ok", "highlight": 1},
+        ):
+            with self.subTest(data=data), self.assertRaises(ValueError):
+                report.validate_notes({"title": "intro", **data}, 1)
+
     def test_render(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d)
@@ -100,6 +111,19 @@ class Watchless(unittest.TestCase):
             self.assertNotIn("<script>", page)
             self.assertIn("data:image/webp;base64,", page)
             self.assertIn("00:00:06", (p / "README.md").read_text(encoding="utf-8"))
+            chapter = doc["chapters"][1]
+            del chapter["summary"]
+            chapter.update(points=["a < b", "c"], highlight="<script>")
+            w.save(p / "chapters.json", doc)
+            report.render(p, bundle=True)
+            page = (p / "index.html").read_text()
+            notes = (p / "README.md").read_text()
+            self.assertIn("<li>a &lt; b</li><li>c</li>", page)
+            self.assertIn('<a href="#c2"><time>', page)
+            self.assertIn("&lt;script&gt;", page)
+            self.assertIn("- a &lt; b\n- c", notes)
+            self.assertIn("(#c2)", notes)
+            self.assertIn('<a id="c2">', notes)
             doc["chapters"][1]["start"] = 8
             w.save(p / "chapters.json", doc)
             with self.assertRaisesRegex(ValueError, "outside chapter"):

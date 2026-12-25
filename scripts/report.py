@@ -51,6 +51,27 @@ def md(s):
     )
 
 
+def validate_notes(chapter, number):
+    points = chapter.get("points", [])
+    if not isinstance(points, list) or any(
+        not isinstance(item, str) or not item.strip() for item in points
+    ):
+        raise ValueError(f"Chapter {number}: expected nonempty text in points")
+    for field in ("summary", "highlight"):
+        if field in chapter and (
+            not isinstance(chapter[field], str) or not chapter[field].strip()
+        ):
+            raise ValueError(f"Chapter {number}: invalid {field}")
+    if not chapter["title"].strip() or not (points or chapter.get("summary")):
+        raise ValueError(f"Chapter {number}: provide title and summary or points")
+
+
+def highlights(chapters, offset):
+    for i, chapter in enumerate(chapters, 1):
+        if "highlight" in chapter:
+            yield i, stamp(offset + chapter["start"]), chapter["highlight"]
+
+
 def validate(doc, meta, out):
     chapters = doc["chapters"]
     if not chapters or chapters[0]["start"] != 0:
@@ -62,8 +83,7 @@ def validate(doc, meta, out):
     for n, (c, end) in enumerate(zip(chapters, ends), 1):
         if not 0 <= c["start"] < end <= meta["duration"] or not math.isfinite(end):
             raise ValueError("Chapter times must increase within duration")
-        if not c["title"].strip() or not c["summary"].strip():
-            raise ValueError("Missing summary")
+        validate_notes(c, n)
         if c["frame"] is None:
             continue
         f = frames.get(c["frame"])
@@ -116,7 +136,14 @@ def write_html(file, out, doc, meta, frames, groups):
 <meta name="referrer" content="no-referrer">
 <title>{title}</title><style>{css}</style></head>
 <body><header><small>WATCHLESS　/　{stamp(meta["duration"])}　/　{len(chapters):02}</small>
-<h1>{title}</h1><p>{esc(doc["summary"])}</p></header><main><nav>""")
+<h1>{title}</h1><p>{esc(doc["summary"])}</p>""")
+    items = [
+        f'<li><a href="#c{i}"><time>{at}</time><span>{esc(text)}</span></a></li>'
+        for i, at, text in highlights(chapters, offset)
+    ]
+    if items:
+        file.write('<ul class="highlights">' + "".join(items) + "</ul>")
+    file.write("</header><main><nav>")
     for i, c in enumerate(chapters, 1):
         file.write(
             f'<a href="#c{i}"><time>{stamp(offset + c["start"])}</time> {esc(c["title"])}</a>'
@@ -129,7 +156,13 @@ def write_html(file, out, doc, meta, frames, groups):
         file.write(f'<section id="c{i}"><time>{time}</time><h2>{esc(c["title"])}</h2>')
         if c["frame"] is not None:
             file.write(figure(out, frames[c["frame"]], c["caption"], offset))
-        file.write(f"<p>{esc(c['summary'])}</p>")
+        if "summary" in c:
+            file.write(f"<p>{esc(c['summary'])}</p>")
+        if c.get("points"):
+            file.write("<ul>")
+            for point in c["points"]:
+                file.write(f"<li>{esc(point)}</li>")
+            file.write("</ul>")
         if segments:
             file.write(f"<details><summary>{label}</summary>")
             for s in segments:
@@ -145,7 +178,13 @@ def write_bundle(out, doc, meta, frames, groups):
     lines = ["# " + md(doc["title"]), "", md(doc["summary"]), ""]
     selected = set()
     offset = meta.get("offset", 0)
-    for c, segments in zip(doc["chapters"], groups):
+    for i, at, text in highlights(doc["chapters"], offset):
+        lines.append(f"- [{at}](#c{i}) {md(text)}")
+    if lines[-1]:
+        lines.append("")
+    for i, (c, segments) in enumerate(zip(doc["chapters"], groups), 1):
+        if "highlight" in c:
+            lines += [f'<a id="c{i}"></a>', ""]
         t = offset + c["start"]
         dest = link(meta["source"], t)
         safe = quote(dest, safe=":/?=&%#") if dest else ""
@@ -163,7 +202,11 @@ def write_bundle(out, doc, meta, frames, groups):
                 stamp(offset + f["time"]) + " · " + md(c["caption"]),
                 "",
             ]
-        lines += [md(c["summary"]), ""]
+        if "summary" in c:
+            lines += [md(c["summary"]), ""]
+        if c.get("points"):
+            lines.extend("- " + md(point) for point in c["points"])
+            lines.append("")
         if segments:
             label = {"ko": "음성 전사", "ja": "文字起こし"}.get(
                 doc.get("lang"), "Transcript"

@@ -2,6 +2,8 @@
 
 Turn a video link into illustrated notes. Each chapter pairs a **frame decoded from the recording** with a summary of what the speaker said at that point. Open a single offline HTML file. Click a frame to enlarge it. No asset folder or server required.
 
+Key takeaways link to the relevant scenes. Each scene pairs a frame with concise bullet points in both HTML and Markdown.
+
 [Read the example](examples/queue/README.md) · [How the skill works](SKILL.md) · [한국어](README.ko.md)
 
 ![Two chapters from a short synthetic queue demonstration, summarized in Korean](examples/preview.png)

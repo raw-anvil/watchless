@@ -37,10 +37,14 @@ Write UTF-8 chapters.json inside NOTES in the requested language, defaulting to 
   "title": "대기열이 가득 차면",
   "summary": "영상 전체의 핵심 내용을 한두 문장으로 적는다.",
   "chapters": [
-    {"start": 0, "title": "처리 대기 상태", "frame": 1, "caption": "빈 대기열과 대기 중인 작업자 세 명이 보인다.", "summary": "발표자가 이 구간에서 설명한 내용을 구체적으로 요약한다."}
+    {"start": 0, "title": "처리 대기 상태", "frame": 1, "caption": "빈 대기열과 대기 중인 작업자 세 명이 보인다.", "points": ["새 주문이 없어 작업자 세 명이 대기 중이다."]}
   ]
 }
 ```
+
+Lead with one sentence answering the main question. Give a few key chapters a plain-text `highlight` field for the clickable overview. State a finding, outcome or decision, not a teaser. Skip highlights that would repeat the introduction in a short clip.
+
+Default to `points` for chapter notes. Use one concrete fact per string, usually 2–4 per chapter, without bullet prefixes or Markdown. Keep names, numbers, caveats and attribution. For a demo, connect the action to its observed result. For an interview, separate each speaker’s view. Do not pad short scenes or repeat the caption. A chapter may also use a short `summary` for context or instead of points when prose reads better.
 
 Start at zero, then use increasing seconds at speech boundaries. Each frame is an integer ID from evidence.json within that chapter, never a filename or a timestamp. Use null for audio-only sections. Include a caption for every selected frame and explain what the speaker said in the same interval. Avoid merely describing the screenshot.
 
