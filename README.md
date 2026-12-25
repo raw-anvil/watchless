@@ -4,27 +4,51 @@
 
 [한국어](README.ko.md) · [Read the sample](examples/queue/README.en.md) · [Install](#install) · [CLI reference](docs/usage.md)
 
+### From video to notes in two scenes
+
+[Download the 8-second MP4](examples/queue/talk.mp4?raw=true) · [Read the notes](examples/queue/README.en.md) · [Download the HTML](examples/queue/index.en.html?raw=true)
+
+| 00:00 · Waiting for orders | 00:05 · Full queue |
+| --- | --- |
+| ![Empty queue](examples/queue/assets/0001.webp) | ![Full queue](examples/queue/assets/0002.webp) |
+| Three workers are waiting for orders. | The speaker recommends slowing incoming requests to prevent delays. |
+
+Whisper heard “Q”. The slide says “Queue”. The notes use the visual clue and keep the original transcript available in the HTML.
+
+<details>
+<summary>Preview the offline HTML</summary>
+
 [![Watchless notes showing a queue diagram, a linked takeaway and two points from the narration](examples/preview.en.png)](examples/queue/README.en.md)
 
-In this eight-second demo, Whisper heard “Q”. The slide says “Queue”. The agent can check both before writing the notes. Expand **Transcript** to see the original transcription.
+</details>
 
 ## Install
 
 You’ll need [Node.js](https://nodejs.org/), [uv](https://docs.astral.sh/uv/) and an agent that can inspect images. For YouTube, add [Deno](https://deno.com/) to your path.
 
+Run the install command for your agent in your project. Download the MP4 above as `talk.mp4` into that project and start a new session.
+
+### Codex
+
 ```sh
-npx skills add raw-anvil/watchless --skill watchless -a codex claude-code
+npx skills add raw-anvil/watchless --skill watchless -a codex
 ```
 
-Keep just the agent you use. Add `-g` to install across projects. Start a new session and try one of these prompts.
+```text
+$watchless Summarize talk.mp4 in English. Show the queue before and after it fills up.
+```
 
-**Conference talk**
+### Claude Code
 
-> Use watchless on the first talk at https://d2.naver.com/news/9972986. Summarize it in English. Pair each design decision with the slide that explains it.
+```sh
+npx skills add raw-anvil/watchless --skill watchless -a claude-code
+```
 
-**Local demo**
+```text
+/watchless Summarize talk.mp4 in English. Show the queue before and after it fills up.
+```
 
-> Use watchless on ./demo.mp4. Show the finished code and the test run as separate chapters. Include the HTML and a Markdown bundle.
+Use `-a codex claude-code` for both agents. Add `-g` for a global install. You can replace `talk.mp4` with a public video URL.
 
 ## Reading the notes
 
