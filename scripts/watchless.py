@@ -74,6 +74,32 @@ def ensure_ffmpeg(tmp):
         os.environ["PATH"] = str(tmp) + os.pathsep + os.environ["PATH"]
 
 
+def reusable(out, key):
+    from visuals import sheet_batches
+
+    manifest = out / "evidence.json"
+    if not manifest.is_file():
+        return False
+    try:
+        meta = load(manifest)
+        if not isinstance(meta, dict) or meta.get("key") != key:
+            return False
+        frames = meta["frames"]
+        segments = load(out / "transcript.json")
+        if not frames or not isinstance(segments, list) or not segments:
+            raise ValueError("Empty evidence")
+        files = [out / "timeline.txt", *(out / f["file"] for f in frames)]
+        files.extend(path for path, _ in sheet_batches(out, frames))
+        for path in files:
+            if not path.is_file() or not path.stat().st_size:
+                raise ValueError(f"Missing or empty {path.name}")
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        raise ValueError(
+            f"Incomplete evidence: {exc}. Retry in a new output directory."
+        ) from exc
+    return True
+
+
 def prepare(args, group, tmp):
     from acquire import fetch
     from discovery import web
@@ -95,7 +121,7 @@ def prepare(args, group, tmp):
             ]
         ).encode()
     ).hexdigest()
-    if (out / "evidence.json").exists() and load(out / "evidence.json")["key"] == key:
+    if reusable(out, key):
         print("Reusing existing evidence", out)
         return
     if out.exists():
