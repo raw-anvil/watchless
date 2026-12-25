@@ -66,13 +66,25 @@ def arguments():
             )
     r = subs.add_parser("render")
     r.add_argument("out", type=Path)
-    r.add_argument(
+    subs.add_parser(
+        "doctor",
+        help="Check local media and speech dependencies without downloading weights",
+    )
+    export = r.add_mutually_exclusive_group()
+    export.add_argument(
+        "--share",
+        action="store_true",
+        help="Write only share.html without source links or transcript",
+    )
+    export.add_argument(
         "--bundle", action="store_true", help="Also write Markdown and portable zip"
     )
     return ap.parse_args()
 
 
-def ensure_ffmpeg(tmp):
+def ensure_ffmpeg(tmp, env=None):
+    if env is None:
+        env = os.environ
     if not shutil.which("ffmpeg"):
         import imageio_ffmpeg
 
@@ -81,7 +93,7 @@ def ensure_ffmpeg(tmp):
             shutil.copy(imageio_ffmpeg.get_ffmpeg_exe(), exe)
         else:
             exe.symlink_to(imageio_ffmpeg.get_ffmpeg_exe())
-        os.environ["PATH"] = str(tmp) + os.pathsep + os.environ["PATH"]
+        env["PATH"] = str(tmp) + os.pathsep + env["PATH"]
 
 
 def reusable(out, key):
@@ -214,10 +226,73 @@ def prepare(args, group, tmp):
     cache.rmdir()
 
 
+def doctor():
+    import importlib
+    import platform
+
+    backend = (
+        "mlx_whisper"
+        if sys.platform == "darwin" and platform.machine() == "arm64"
+        else "faster_whisper"
+    )
+    for name in (
+        "av",
+        "PIL.Image",
+        "numpy",
+        "yt_dlp",
+        "bs4",
+        "playwright.sync_api",
+        "imageio_ffmpeg",
+        backend,
+    ):
+        try:
+            importlib.import_module(name)
+        except (ImportError, OSError) as exc:
+            raise ValueError(
+                f'{name} unavailable ({exc}). Retry: uv run --refresh --python 3.11 "{Path(__file__).resolve()}" doctor'
+            ) from exc
+    print(f"Imports OK ({backend}). Model weights and inference not tested.")
+    env = os.environ.copy()
+
+    with tempfile.TemporaryDirectory() as directory:
+        tmp = Path(directory)
+        bundled = not shutil.which("ffmpeg")
+        ensure_ffmpeg(tmp, env)
+        audio = tmp / "test.wav"
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-f",
+                "lavfi",
+                "-i",
+                "anullsrc",
+                "-t",
+                "0.25",
+                "-ac",
+                "1",
+                "-ar",
+                "16000",
+                str(audio),
+            ],
+            env=env,
+            check=True,
+        )
+        if audio.stat().st_size < 8000:
+            raise ValueError("FFmpeg produced incomplete mono audio")
+        print("FFmpeg mono audio OK", "(bundled)" if bundled else "(system)")
+    if not shutil.which("deno"):
+        print("Optional: install Deno for YouTube and ensure deno is on PATH.")
+    print("Use probe URL to check a specific source.")
+
+
 def cli():
     args = arguments()
     if args.cmd == "render":
-        return render(args.out, bundle=args.bundle)
+        return render(args.out, bundle=args.bundle, share=args.share)
+    if args.cmd == "doctor":
+        return doctor()
     from discovery import sources
 
     groups = sources(args.source, args.browser)

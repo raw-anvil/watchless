@@ -1,6 +1,7 @@
 """Small, inspectable reference benchmark for the D2 talk. Times are seconds."""
 
 import json
+import sys
 from pathlib import Path
 from statistics import mean
 
@@ -55,6 +56,12 @@ def score(chapters):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        segments = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+        print(
+            "Transcript",
+            score([{"start": s["start"], "title": s["text"]} for s in segments]),
+        )
     for file in sorted(
         (Path(__file__).resolve().parents[1] / "examples/d2-go").glob("chapters*.json")
     ):
