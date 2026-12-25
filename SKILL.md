@@ -1,11 +1,11 @@
 ---
 name: watchless
-description: Turn a video URL or local recording into illustrated, timestamped notes. Use for YouTube, NAVER D2 tech talks, embedded conference videos and demos when the user wants screenshots paired with speech summaries, visual chapters or study notes. 영상 링크 요약, 강의 캡처 정리, 발표 화면과 음성 요약, 영상 노트. For a plain text article use a normal reading workflow.
+description: Turn a video URL or local recording into illustrated, timestamped notes. Use for public video sites, HTML5 players, conference pages, dynamic embeds, direct files, HLS/DASH recordings, talks and demos when the user wants screenshots paired with speech summaries, visual chapters or study notes. 영상 링크 요약, 강의 캡처 정리, 발표 화면과 음성 요약, 영상 노트. For a plain text article use a normal reading workflow.
 ---
 
 # Watchless
 
-Produce the finished illustrated notes. The Python helper extracts evidence and renders it. **You** read the evidence and write the summaries. Never stop at a transcript when the material is available.
+Produce and deliver a single self-contained HTML document by default. The Python helper extracts evidence and renders it. **You** read the evidence and write the summaries. Never stop at a transcript when the material is available.
 
 ## Get the recording
 
@@ -17,7 +17,7 @@ uv run --python 3.11 "$SCRIPT" prepare "$SOURCE" -o "$NOTES"
 ```
 
 - For a collection, `list` returns numbered options. Multiple URLs inside a single option are mirrors. Match the user's requested talk by title using `probe "$SOURCE" --item N`, then pass the same `--item N` to prepare. Ask which talk when genuinely ambiguous. Run each requested talk separately.
-- If the page only loads players in JavaScript, use an available browser to locate the public recording link or iframe and retry with that URL. If a D2 mirror fails, check the original post for another link for that same talk. Do not guess links or silently substitute a different talk.
+- If static discovery returns only a page, no playable source, or a JavaScript player, run list again with --browser, then use --browser on probe and prepare too. This inspects a fresh Chrome/Chromium session without user cookies. Verify candidates against the requested title. Avoid ads and unrelated clips. Do not bypass a login or playback restriction. Never use a previous item number after switching discovery modes without checking the list. Do not guess links or silently substitute a different talk.
 - Prefer the default base model. Use `--language ko` only when the audio language is known to be Korean, independent of the requested output language. Use `--model small` for difficult audio. Retry fast slides with `--step 0.5` in a new directory. Deno on PATH helps YouTube extraction. If blocked, explain the exact blocker and request a permitted file or alternate public URL.
 - For a public page, do not publish signed media URLs or credentials. Do not upload recordings. Use only the relevant frames and text in the agent's context.
 
@@ -48,4 +48,4 @@ Start at zero, then use increasing seconds at speech boundaries. Each frame is a
 uv run --python 3.11 "$SCRIPT" render "$NOTES"
 ```
 
-Resolve validation errors, verify the opening, a middle chapter and the ending against the source evidence. Check image paths, chapter anchors and timestamps. Deliver index.html and README.md with assets/ intact. The generated notes.zip contains both files and only selected images. The HTML includes expandable machine transcripts. Don't publish or share the notes externally unless requested. Report unavailable sections, missing visuals or uncertain transcription.
+Resolve validation errors, verify the opening, a middle chapter and the ending against the source evidence. Check image paths, chapter anchors and timestamps. Deliver index.html directly. All chosen screenshots are embedded. Use render --bundle only when Markdown or ZIP is requested. Keep working files private. The HTML includes expandable machine transcripts. Don't publish or share the notes externally unless requested. Report unavailable sections, missing visuals or uncertain transcription.

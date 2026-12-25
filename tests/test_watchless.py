@@ -7,14 +7,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import av
 import report
 import watchless as w
+from discovery import discover, public_url, sources
 from PIL import Image
+from visuals import frames
 
 
 class Watchless(unittest.TestCase):
     def test_collection(self):
         html = '<li>발표 영상: <a href="http://tv.naver.com/v/1">A</a><a href="https://youtu.be/test">B</a></li><video><source src="/next.mp4"></video>'
         self.assertEqual(
-            w.discover(html, "https://d2.naver.com/news/123"),
+            discover(html, "https://d2.naver.com/news/123"),
             [
                 ["https://youtu.be/test", "https://tv.naver.com/v/1"],
                 ["https://d2.naver.com/next.mp4"],
@@ -23,7 +25,7 @@ class Watchless(unittest.TestCase):
 
     def test_embeds(self):
         self.assertEqual(
-            w.discover(
+            discover(
                 '<iframe src="//player.vimeo.com/video/42"></iframe><a href="javascript:alert(1)">bad</a>',
                 "https://example.org",
             ),
@@ -36,7 +38,7 @@ class Watchless(unittest.TestCase):
             "https://www.youtube.com/watch?v=x&t=65s",
         )
         self.assertEqual(report.stamp(3723), "01:02:03")
-        self.assertIsNone(w.public_url("https://example.org/clip.mp4?token=x"))
+        self.assertIsNone(public_url("https://example.org/clip.mp4?token=x"))
         with self.assertRaises(ValueError):
             report.link("javascript:alert(1)", 0)
 
@@ -55,7 +57,7 @@ class Watchless(unittest.TestCase):
                         c.mux(pkt)
                 for pkt in stream.encode():
                     c.mux(pkt)
-            picks, duration = w.frames(video, folder, 1)
+            picks, duration = frames(video, folder, 1)
             self.assertEqual(len(picks), 2)
             self.assertTrue(4 <= picks[1]["time"] <= 6)
             self.assertTrue((folder / "sheet-001.jpg").exists())
@@ -93,16 +95,16 @@ class Watchless(unittest.TestCase):
                 ],
             }
             w.save(p / "chapters.json", doc)
-            report.render(p)
+            report.render(p, bundle=True)
             page = (p / "index.html").read_text(encoding="utf-8")
             self.assertNotIn("<script>", page)
-            self.assertIn("assets/0001.webp", page)
+            self.assertIn("data:image/webp;base64,", page)
             self.assertIn("00:00:06", (p / "README.md").read_text(encoding="utf-8"))
             doc["chapters"][1]["start"] = 8
             w.save(p / "chapters.json", doc)
             with self.assertRaisesRegex(ValueError, "outside chapter"):
-                report.render(p)
+                report.render(p, bundle=True)
 
     def test_wrong_source(self):
         with self.assertRaises(ValueError):
-            w.sources("file:///etc/example.mp4")
+            sources("file:///etc/example.mp4")
