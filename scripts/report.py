@@ -62,18 +62,18 @@ def md(s):
     )
 
 
+def has_text(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
 def validate_notes(chapter, number):
     points = chapter.get("points", [])
-    if not isinstance(points, list) or any(
-        not isinstance(item, str) or not item.strip() for item in points
-    ):
+    if not isinstance(points, list) or any(not has_text(item) for item in points):
         raise ValueError(f"Chapter {number}: expected nonempty text in points")
     for field in ("summary", "highlight"):
-        if field in chapter and (
-            not isinstance(chapter[field], str) or not chapter[field].strip()
-        ):
+        if field in chapter and not has_text(chapter[field]):
             raise ValueError(f"Chapter {number}: invalid {field}")
-    if not chapter["title"].strip() or not (points or chapter.get("summary")):
+    if not has_text(chapter.get("title")) or not (points or chapter.get("summary")):
         raise ValueError(f"Chapter {number}: provide title and summary or points")
 
 
@@ -84,17 +84,36 @@ def highlights(chapters, offset):
 
 
 def validate(doc, meta, out):
-    chapters = doc["chapters"]
-    if not chapters or chapters[0]["start"] != 0:
-        raise ValueError("First chapter must start at 0")
-    if not doc["title"].strip() or not doc["summary"].strip():
+    if (
+        not isinstance(doc, dict)
+        or not isinstance(doc.get("chapters"), list)
+        or not doc["chapters"]
+    ):
+        raise ValueError("chapters.json must contain a nonempty chapters array")
+    if not has_text(doc.get("title")) or not has_text(doc.get("summary")):
         raise ValueError("Provide title and summary")
+    chapters = doc["chapters"]
+    if not math.isfinite(meta["duration"]):
+        raise ValueError("Expected finite video duration")
+    previous = -1
+    for n, chapter in enumerate(chapters, 1):
+        if not isinstance(chapter, dict) or "start" not in chapter:
+            raise ValueError(f"Chapter {n}: expected an object with a start time")
+        start = chapter.get("start")
+        if type(start) not in (int, float) or not previous < start < meta["duration"]:
+            raise ValueError(f"Chapter {n}: start must increase within duration")
+        if n == 1 and start != 0:
+            raise ValueError("First chapter must start at 0")
+        previous = start
+        validate_notes(chapter, n)
+        if "frame" not in chapter or (
+            chapter["frame"] is not None and type(chapter["frame"]) is not int
+        ):
+            raise ValueError(f"Chapter {n}: frame must be an integer ID or null")
+
     frames = {f["id"]: f for f in meta["frames"]}
     ends = [c["start"] for c in chapters[1:]] + [meta["duration"]]
     for n, (c, end) in enumerate(zip(chapters, ends), 1):
-        if not 0 <= c["start"] < end <= meta["duration"] or not math.isfinite(end):
-            raise ValueError("Chapter times must increase within duration")
-        validate_notes(c, n)
         if c["frame"] is None:
             continue
         f = frames.get(c["frame"])
@@ -107,8 +126,8 @@ def validate(doc, meta, out):
             or not path.resolve().is_relative_to(out.resolve())
         ):
             raise ValueError("Missing image")
-        if not c["caption"].strip():
-            raise ValueError("Describe visible evidence")
+        if not has_text(c.get("caption")):
+            raise ValueError(f"Chapter {n}: provide a caption for the selected frame")
     return frames
 
 

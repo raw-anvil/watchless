@@ -132,6 +132,27 @@ class Watchless(unittest.TestCase):
             with self.subTest(data=data), self.assertRaises(ValueError):
                 report.validate_notes({"title": "intro", **data}, 1)
 
+    def test_invalid_agent_fields_report_chapter(self):
+        demo = Path(__file__).resolve().parents[1] / "examples" / "queue"
+        meta = w.load(demo / "evidence.json")
+        for field, value in (
+            ("frame", True),
+            ("frame", []),
+            ("frame", 1.0),
+            ("caption", None),
+            ("title", 1),
+            ("start", False),
+            ("start", "0"),
+            ("start", float("nan")),
+        ):
+            doc = w.load(demo / "chapters.json")
+            doc["chapters"][0][field] = value
+            with (
+                self.subTest(field=field, value=value),
+                self.assertRaisesRegex(ValueError, "Chapter 1"),
+            ):
+                report.validate(doc, meta, demo)
+
     def test_render(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d)
