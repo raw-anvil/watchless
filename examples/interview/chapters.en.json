@@ -1,0 +1,34 @@
+{
+  "lang": "en",
+  "title": "Why copy every price?",
+  "summary": "A scripted interview with synthetic voices. The buyer has to reconcile conflicting offers across channels. A single submission form is a proposal, not a measured improvement.",
+  "chapters": [
+    {
+      "start": 0,
+      "frame": 1,
+      "title": "The interviewer asks about retyping",
+      "caption": "The diagram connects chat to a spreadsheet.",
+      "points": [
+        "The interviewer asks why the buyer copies prices by hand."
+      ]
+    },
+    {
+      "start": 8,
+      "frame": 2,
+      "title": "The buyer needs the latest offer",
+      "caption": "The offers change from $32 to $29 to $31.",
+      "points": [
+        "Email and chat disagree. The latest offer is $31, even though $29 is cheaper."
+      ]
+    },
+    {
+      "start": 16,
+      "frame": 3,
+      "title": "A proposed change",
+      "caption": "The buyer reviews one submitted price.",
+      "points": [
+        "The buyer suggests direct submissions so the current offer is visible in one place."
+      ]
+    }
+  ]
+}

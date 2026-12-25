@@ -1,0 +1,34 @@
+{
+  "lang": "en",
+  "title": "A morning by the river",
+  "summary": "A fictional walking itinerary with synthetic narration. Leave the station at nine, shop at the market and reach the pier at 9:45.",
+  "chapters": [
+    {
+      "start": 0,
+      "frame": 1,
+      "title": "09:00 · Station",
+      "caption": "The first stop is highlighted.",
+      "points": [
+        "Walk from the station to the market."
+      ]
+    },
+    {
+      "start": 8,
+      "frame": 2,
+      "title": "09:15 · Market",
+      "caption": "The marker moves to the middle stop.",
+      "points": [
+        "Buy bread and fruit for a picnic and take the riverside path."
+      ]
+    },
+    {
+      "start": 16,
+      "frame": 3,
+      "title": "09:45 · Pier",
+      "caption": "The route ends at the pier.",
+      "points": [
+        "Leave time for a picnic before heading back."
+      ]
+    }
+  ]
+}

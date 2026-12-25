@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 from report import md, render, stamp
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
-DEMOS = ("queue", "d2-go")
+DEMOS = ("queue", "d2-go", "coding", "interview", "walk")
 SITE = "https://raw-anvil.github.io/watchless/"
 SUFFIXES = ("", ".en")
 

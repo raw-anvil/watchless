@@ -1,0 +1,34 @@
+{
+  "lang": "en",
+  "title": "Count only paid orders",
+  "summary": "A JavaScript walkthrough with synthetic narration. Three input rows yield two paid orders. The IDs help verify that the filter kept the right pair.",
+  "chapters": [
+    {
+      "start": 0,
+      "frame": 1,
+      "title": "Check the input",
+      "caption": "Order 102 is marked cancelled.",
+      "points": [
+        "Counting all three rows would overstate paid orders by one."
+      ]
+    },
+    {
+      "start": 8,
+      "frame": 2,
+      "title": "Filter on status",
+      "caption": "A JavaScript callback compares order.status with 'paid'.",
+      "points": [
+        "Keep the matching objects before reading the array length."
+      ]
+    },
+    {
+      "start": 16,
+      "frame": 3,
+      "title": "Verify the result",
+      "caption": "The terminal example lists 101 and 103.",
+      "points": [
+        "The count is two. Check the IDs too, since two incorrect rows could produce the same count."
+      ]
+    }
+  ]
+}

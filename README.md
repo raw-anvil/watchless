@@ -4,6 +4,8 @@
 
 **[▶ Explore the NAVER D2 talk](https://raw-anvil.github.io/watchless/)** · [Open the HTML notes](https://raw-anvil.github.io/watchless/examples/d2-go/index.en.html) · [Install](#install) · [한국어](README.ko.md)
 
+[Compare video and notes for a coding example, mock interview and walking guide](https://raw-anvil.github.io/watchless/#compare)
+
 ### A 57-minute engineering talk, topic by topic
 
 [NAVER D2](https://d2.naver.com/news/9972986) · [Adopting Go on a live project](https://www.youtube.com/watch?v=B5WKKyPkJxc) · 도경태 and 김기훈 (Samsung SDS) · May 2017

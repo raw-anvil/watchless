@@ -1,0 +1,17 @@
+[
+  {
+    "start": 0,
+    "end": 7.0,
+    "text": "Start at the station at I-N. Walk to the market."
+  },
+  {
+    "start": 8.0,
+    "end": 16.0,
+    "text": "Pick up red and fruit at the market. Take the riverside path."
+  },
+  {
+    "start": 16.0,
+    "end": 20.8,
+    "text": "The beer is the last stop. Leave time for a picnic before heading back."
+  }
+]

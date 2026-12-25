@@ -1,0 +1,24 @@
+{
+  "title": "talk.mp4",
+  "source": "https://raw-anvil.github.io/watchless/examples/interview/talk.mp4",
+  "duration": 24.02,
+  "language": "en",
+  "model": "base",
+  "frames": [
+    {
+      "id": 1,
+      "time": 0.02,
+      "file": "assets/0001.webp"
+    },
+    {
+      "id": 2,
+      "time": 8.02,
+      "file": "assets/0002.webp"
+    },
+    {
+      "id": 3,
+      "time": 16.02,
+      "file": "assets/0003.webp"
+    }
+  ]
+}

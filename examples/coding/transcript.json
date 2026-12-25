@@ -1,0 +1,32 @@
+[
+  {
+    "start": 0,
+    "end": 2.0,
+    "text": "The order file has three rows."
+  },
+  {
+    "start": 2.24,
+    "end": 4.0,
+    "text": "One order was cancelled."
+  },
+  {
+    "start": 8.04,
+    "end": 10.04,
+    "text": "Filter the orders by status."
+  },
+  {
+    "start": 10.28,
+    "end": 12.04,
+    "text": "Keep only paid orders."
+  },
+  {
+    "start": 16.08,
+    "end": 17.28,
+    "text": "Account is two."
+  },
+  {
+    "start": 17.6,
+    "end": 19.8,
+    "text": "Check the order numbers as well."
+  }
+]

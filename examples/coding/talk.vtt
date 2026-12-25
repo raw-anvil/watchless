@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+The order file has three rows. One order was cancelled.
+
+00:00:08.000 --> 00:00:16.000
+Filter the orders by status. Keep only paid orders.
+
+00:00:16.000 --> 00:00:24.000
+The count is two. Check the order numbers as well.
