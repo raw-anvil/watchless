@@ -1,9 +1,11 @@
 # Adopting Go on a live project
 
-NAVER D2 Tech Talk · 도경태 and 김기훈, Samsung SDS · May 2017 How did a Java team learn Go while shipping on a deadline? The talk and Q&amp;A trace changes to code review, deployment and the way the team evaluated its learning curve. Timestamps open the original Korean recording.
+NAVER D2 Tech Talk · 도경태 and 김기훈, Samsung SDS · May 2017 To meet a deadline while learning Go, the team limited the switch to one module. Early reviews shared knowledge but made one person responsible for every merge. Stories took about three days to ship against an ACT average of two. The PM accepted that learning cost. The comparison does not show that Go was faster.
 
 - [00:25:42](#c16) Follow a commit through Jenkins tests and a binary swap on AWS.
 - [00:49:01](#c31) Two days was the ACT average. This project took about three days per story.
+
+## Team practices
 
 ## [00:00:00](https://www.youtube.com/watch?v=B5WKKyPkJxc&t=0s) · One migration, two perspectives
 
@@ -50,6 +52,8 @@ NAVER D2 Tech Talk · 도경태 and 김기훈, Samsung SDS · May 2017 How did a
 - The designer discussed interactions and user reactions with the PM. Developers turned the story and screen design into working software.
 - The speaker describes a role closer to deciding what to build than managing the schedule.
 
+## Migration decision
+
 ## [00:08:28](https://www.youtube.com/watch?v=B5WKKyPkJxc&t=508s) · What changed in one module
 
 ![The proposed stack lists Go, React and MariaDB.](assets/0036.webp)
@@ -94,6 +98,8 @@ NAVER D2 Tech Talk · 도경태 and 김기훈, Samsung SDS · May 2017 How did a
 - Other stakeholders needed to understand how the new module could coexist with the existing system.
 - The speaker describes gradually replacing pieces of functionality rather than switching everything over at once.
 
+## Collaboration
+
 ## [00:17:04](https://www.youtube.com/watch?v=B5WKKyPkJxc&t=1024s) · One reviewer for every merge
 
 ![The slide lists merge requests and reviews, then notes the growing burden on the person merging changes.](assets/0069.webp)
@@ -111,6 +117,8 @@ NAVER D2 Tech Talk · 도경태 and 김기훈, Samsung SDS · May 2017 How did a
 
 - On a previous project the whole team shared one screen and rotated the keyboard every ten minutes.
 - It helped resolve hard problems, but other work stopped. The speaker reserved it for short bursts.
+
+## Tooling and deployment
 
 ## [00:20:51](https://www.youtube.com/watch?v=B5WKKyPkJxc&t=1251s) · Routing and test doubles
 
@@ -149,6 +157,8 @@ NAVER D2 Tech Talk · 도경태 and 김기훈, Samsung SDS · May 2017 How did a
 
 - A commit triggered dependency updates and tests in Jenkins. The team could see coverage on a shared display.
 - After the build, the pipeline stopped the service on AWS, copied the binary and restarted it.
+
+## Java vs Go
 
 ## [00:27:16](https://www.youtube.com/watch?v=B5WKKyPkJxc&t=1636s) · Why Java was the default
 
@@ -212,6 +222,8 @@ NAVER D2 Tech Talk · 도경태 and 김기훈, Samsung SDS · May 2017 How did a
 - In the Java version the class explicitly declares the interface it implements.
 - In Go, DonaldDuck has the Quack method required by Duck. It can be assigned to a Duck variable without an implements declaration.
 
+## Testing and APIs
+
 ## [00:40:46](https://www.youtube.com/watch?v=B5WKKyPkJxc&t=2446s) · Starting concurrent work
 
 ![A Java thread appears above a Go call.](assets/0162.webp)
@@ -266,6 +278,8 @@ NAVER D2 Tech Talk · 도경태 and 김기훈, Samsung SDS · May 2017 How did a
 - The speaker looks beyond the language rankings of the time to projects already using Go.
 - Several examples come from container tooling and infrastructure.
 
+## Results and limits
+
 ## [00:46:10](https://www.youtube.com/watch?v=B5WKKyPkJxc&t=2770s) · How learning changed team dynamics
 
 ![The slide lists changes that were hard to measure.](assets/0181.webp)
@@ -303,6 +317,8 @@ NAVER D2 Tech Talk · 도경태 and 김기훈, Samsung SDS · May 2017 How did a
 
 - The PM wrote more precise stories so developers would not have to decipher requirements while learning a new stack.
 - The closing recommendation is to decide as a team whether a technology should replace or complement an existing one.
+
+## Q&amp;A
 
 ## [00:52:14](https://www.youtube.com/watch?v=B5WKKyPkJxc&t=3134s) · Q&amp;A · Would they choose Go again?
 

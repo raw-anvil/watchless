@@ -48,7 +48,7 @@ Write UTF-8 chapters.json inside NOTES in the requested language, defaulting to 
 }
 ```
 
-Lead with one sentence answering the main question. Give a few key chapters a plain-text `highlight` field for the clickable overview. State a finding, outcome or decision, not a teaser. Skip highlights that would repeat the introduction in a short clip.
+Start with a 30-second brief in summary. Explain the problem, decision, reason, cost and observed outcome where the evidence supports them. Attribute numbers and separate a baseline from a measured result. Never invent a benefit. For longer recordings, mark the first chapter of each major subject with a short plain-text `topic` label. The reader uses these as shortcuts above the detailed timeline. For interviews keep differing views separate. For tutorials pair each action with the visible result. Give a few key chapters a plain-text `highlight` field for the clickable overview. State a finding, outcome or decision, not a teaser. Skip highlights that would repeat the introduction in a short clip.
 
 Default to `points` for chapter notes. Use one concrete fact per string, usually 2–4 per chapter, without bullet prefixes or Markdown. Keep names, numbers, caveats and attribution. For a demo, connect the action to its observed result. For an interview, separate each speaker’s view. Do not pad short scenes or repeat the caption. A chapter may also use a short `summary` for context or instead of points when prose reads better.
 

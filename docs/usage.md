@@ -81,3 +81,9 @@ uv run --python 3.11 --with av,beautifulsoup4,imageio-ffmpeg,numpy,pillow,yt-dlp
 The tests generate a small video locally and cover source discovery, frame timing, deduplication, safe rendering, invalid chapter selection, README links and chapter anchors. They do not need model weights or live video services.
 
 For a local frame selection benchmark run `uv run --with av,numpy,pillow python tests/benchmark.py clip.mp4`. It measures three passes with one-second sampling, reports the median and prints selected times. Peak RSS is for the whole process. This excludes fetching, speech recognition and agent review.
+
+## Reading and evaluation
+
+Open the saved HTML offline. Use the topic links or press / to search titles, bullets, captions and included speech. Enter opens the first match. J and K step through matches, Esc clears the filter or closes a zoomed image. The chapter time goes to the explanation, and the caption time goes to the captured frame where seeking is supported.
+
+Run `python3 tests/quality.py` for a regression check against 15 hand-selected D2 reference moments. A distinctive phrase must occur within 90 seconds of the reference to count as covered. The report counts chapter starts within 15 seconds, mean absolute start error for covered moments, and the proportion of normalized identical chapter texts beyond the first occurrence. These checks cannot grade factual accuracy, paraphrased repetition or unseen videos. Review decisions, trade-offs and figures against the recording.
