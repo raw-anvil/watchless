@@ -27,6 +27,12 @@ Read timeline.txt and evidence.json, and **view** the numbered sheet-*.jpg conta
 
 Split at changes of topic or demonstration state. Prefer a clear finished slide, code diff, or execution result over faces, intros and transitions. Drop duplicates. A chapter may have no useful visual. In a demo, split a chapter when seeing both the action and the outcome matters. Use the visual to check misheard terms. Distinguish speaker claims from visible evidence and uncertain inferences. Preserve uncertainty, never fill in illegible code, and do not edit transcript.json.
 
+## Match chapter depth to the recording
+
+Build a chronological outline from the entire timeline before writing. Keep a short overview and a detailed body. Unless asked for a brief recap, give each independently useful decision, worked example, code comparison, test result, metric interpretation and distinct Q&A topic its own timestamp. Include the closing discussion. A static slide can span several questions. Use null frames when no new visual helps. Merge repeats, transitions and incremental slide builds that explain the same idea. A one-minute demo can need more chapters than a long discussion of one point.
+
+For each section, check whether a reader could find the specific example without replaying the whole section. Revisit long stretches, especially when slides or speakers change. After rendering, inspect any “Review for missed topics” ranges against the contact sheets and speech, split where justified and render again. These are review hints, never mandatory cuts. Do not change source evidence to silence them.
+
 ## Author and deliver
 
 Write UTF-8 chapters.json inside NOTES in the requested language, defaulting to the user's language. Use plain text. Replace all sample values with evidence from this run.

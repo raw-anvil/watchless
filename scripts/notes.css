@@ -7,7 +7,7 @@ nav a{display:block;text-decoration:none;border-top:1px solid #bdccc6;padding:12
 section{padding:18px 0 36px;border-top:1px solid #9eb4ac;scroll-margin:12px}
 figure{margin:0}img{width:100%;max-height:72vh;object-fit:contain;background:#152731;border-radius:8px}
 figcaption,details{font-size:14px;color:#50635f}p{white-space:pre-line}summary{cursor:pointer;color:#16665b}
-@media(max-width:760px){main{display:block}nav{position:static;margin-bottom:32px}body{padding:28px 5vw}}
+@media(max-width:760px){main{display:block}nav{position:static;max-height:38vh;margin-bottom:32px}body{padding:28px 5vw}}
 :lang(ko){word-break:keep-all}main>div{min-width:0}figure input{position:absolute;opacity:0}figure label{cursor:zoom-in}figure input:focus-visible+img{outline:3px solid #16665b}figure input:checked+img{position:fixed;inset:0;max-height:none;height:100vh;z-index:5;cursor:zoom-out;background:#112321ed;padding:2vw}
 
 section ul { padding-left: 1.25em; }

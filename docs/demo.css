@@ -35,8 +35,21 @@ footer { border-top: 1px solid #cdd6cd; padding-top: 1.25rem; justify-content: s
   p { margin-bottom: 1.25rem; }
 }
 
-.eyebrow { margin: 2.4rem 0 .65rem; font: 600 .84rem monospace; letter-spacing: .04em; }
-.eyebrow + h1 { text-wrap: balance; margin: 0; font-size: clamp(1.85rem, 4.7vw, 3.25rem); }
+.intro { display: grid; grid-template-columns: 1.4fr 1fr; gap: 4vw; align-items: center; padding: 3rem 0; }
+.tag { font: 650 .83rem ui-monospace, monospace; color: #106655; letter-spacing: .06em; }
+.intro h1 { font-size: clamp(2.2rem, 4.6vw, 3.35rem); margin: .8rem 0; text-wrap: balance; }
+.intro p { margin: .9rem 0 1.5rem; }
+.intro .primary { display: inline-block; }
+aside { padding: 1.45rem; background: #102f31; color: #fff; border-radius: 16px; }
+aside .tag, aside a { color: #9de6ce; }
+aside code { display: block; margin: 1rem 0; font: 15px/1.65 ui-monospace, monospace; word-break: normal; }
+aside button { padding: .55rem .85rem; background: #b8f5da; color: #113833; border-radius: 7px; font: 650 .88rem system-ui; }
+aside p { color: #c9dfdb; font-size: .88rem; }
+#demo { border-top: 1px solid #cdd6cd; padding-top: 2rem; }
+#demo h2 { color: inherit; font-size: clamp(1.5rem, 3.5vw, 2.2rem); margin-top: .75rem; }
+#demo p { margin: .7rem 0 1.4rem; font-size: .95rem; }
+.talk #chapters { max-height: 32rem; overflow-y: auto; padding-right: .45rem; }
+#current { margin: 1rem 0 .2rem; }
 .talk { align-items: start; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
 #screen { aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; background: #143236; }
 #screen > *, #screen img { width: 100%; height: 100%; border: 0; display: block; }
@@ -51,7 +64,8 @@ footer { border-top: 1px solid #cdd6cd; padding-top: 1.25rem; justify-content: s
 .talk #chapters button { padding: .72rem; font-size: .92rem; }
 #picker { display: none; }
 @media (max-width: 760px) {
-  .eyebrow { letter-spacing: 0; font-size: .77rem; }
+  .intro { grid-template-columns: minmax(0, 1fr); padding: 1.75rem 0; gap: 1.4rem; }
+  aside { padding: 1.15rem; }
   .talk { grid-template-columns: minmax(0, 1fr); }
   .talk #chapters { display: none; }
   #picker {

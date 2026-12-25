@@ -13,6 +13,12 @@ The first run downloads Python dependencies and the selected Whisper model. Appl
 
 Use only recordings you have permission to process. Source links and transcripts can contain sensitive information. Review the output before sharing. This local tool is for trusted inputs, not a public URL-fetching service. Temporary downloads are discarded after processing. Reusing the same output directory with matching input and settings reuses evidence. Choose a fresh directory for updated content.
 
+## Chapter depth
+
+The agent chooses boundaries from changes in subject, evidence and demonstration state. A short code walkthrough can warrant separate chapters for the implementation and its output. Repeated slides can share one chapter. Use a brief overview for a quick read and keep the full outline underneath.
+
+During rendering, the CLI flags sections with substantial speech and several visual changes, or a large amount of speech alone. Review the flagged sections for missing topics. These are heuristics, not a requirement to split on a timer. The public demos omit private working evidence, so review the original preparation directory before publishing.
+
 ## Source coverage
 
 | Input | Scope |
@@ -53,7 +59,7 @@ For a local recording, replace the URL with a path and omit `--item`. Use `--mod
 
 ## Refresh the examples
 
-The [main demo](https://raw-anvil.github.io/watchless/) uses [NAVER D2’s first talk](https://d2.naver.com/news/9972986), [Go를 프로젝트에 적용한다는 것은](https://www.youtube.com/watch?v=B5WKKyPkJxc), presented by 도경태 and 김기훈 in May 2017. The full recording was processed locally with Whisper base in Korean. The public example contains seven selected frames and reviewed summaries of the presentation. The raw transcript and video are omitted. Playback uses YouTube. The closing Q&A is not transcribed here.
+The [main demo](https://raw-anvil.github.io/watchless/) uses [NAVER D2’s first talk](https://d2.naver.com/news/9972986), [Go를 프로젝트에 적용한다는 것은](https://www.youtube.com/watch?v=B5WKKyPkJxc), presented by 도경태 and 김기훈 in May 2017. The full recording was processed locally with Whisper base in Korean. The public example contains reviewed, timestamped notes and selected frames for each topic, including audience questions. The raw transcript and video are omitted. Playback uses YouTube.
 
 The [short demo](https://raw-anvil.github.io/watchless/queue.html) uses a bundled eight-second test recording and includes the machine transcript. Both demos share their evidence between languages.
 
