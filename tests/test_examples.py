@@ -25,6 +25,34 @@ class Examples(unittest.TestCase):
 
         self.assertEqual(timeline("chapters.json"), timeline("chapters.en.json"))
 
+    def test_illustrated_talks_match_in_both_languages(self):
+        from bs4 import BeautifulSoup
+
+        root = Path(__file__).resolve().parents[1]
+        page = BeautifulSoup((root / "index.html").read_text(), "html.parser")
+        cards = page.select("#talks a.recording")
+        self.assertEqual(
+            {Path(card["href"]).parent.name for card in cards}, {"mysql", "gcc", "cli"}
+        )
+        for card in cards:
+            folder = (root / card["href"]).parent
+            self.assertEqual(json.loads((folder / "transcript.json").read_text()), [])
+            timelines = []
+            for attr, lang, suffix in [
+                ("href", "en", ".en"),
+                ("data-ko-href", "ko", ""),
+            ]:
+                target = root / card[attr]
+                self.assertEqual(target, folder / f"index{suffix}.html")
+                expected = "https://raw-anvil.github.io/watchless/" + card[attr]
+                for name in ("README.md", "README.ko.md"):
+                    self.assertIn(expected, (root / name).read_text())
+                doc = json.loads((folder / f"chapters{suffix}.json").read_text())
+                self.assertEqual(doc["lang"], lang)
+                timelines.append([(c["start"], c["frame"]) for c in doc["chapters"]])
+                self.assertTrue(any(frame for _, frame in timelines[-1]))
+            self.assertEqual(*timelines)
+
     def test_gallery_sources_match_notes(self):
         import av
         from bs4 import BeautifulSoup

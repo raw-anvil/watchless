@@ -1,0 +1,221 @@
+{
+  "lang": "en",
+  "title": "What Booking.com tested before switching to MySQL 8.4",
+  "summary": "FOSDEM 2025 · Simon Mudd · CC BY 2.0 BE\nAs long as the old source is available, a broken replica can be rebuilt. Once the primary takes writes on the new version, that recovery path gets harder. Booking.com had to check administrator logins, replication monitoring and failover tools alongside application queries.",
+  "takeaway": {
+    "limit": "The 8.4 rollout was still in progress. The weeks-long timeline came from previous upgrades. Switching to a separate replication group was still under discussion.",
+    "check": "On a test replica, reconnect as both an application and an administrator. Compare the monitor’s replication status with the server’s own view. Mark the last point at which rebuilding from the old source remains possible.",
+    "starts": [
+      690,
+      938,
+      1384,
+      1685
+    ]
+  },
+  "chapters": [
+    {
+      "start": 0,
+      "frame": 1,
+      "title": "What this talk covers",
+      "points": [
+        "Simon Mudd walks through the team’s plans and the problems it had already encountered."
+      ],
+      "caption": "The title slide introduces Booking.com’s MySQL 8.4 upgrade."
+    },
+    {
+      "start": 130,
+      "frame": 10,
+      "title": "Why downtime was off the table",
+      "points": [
+        "The original database survived years of growth and partitioning. At one point, a single cluster reached a thousand servers.",
+        "The scale changed, but the service still had to stay online."
+      ],
+      "caption": "The slide describes the company’s early MySQL setup."
+    },
+    {
+      "start": 210,
+      "frame": 13,
+      "title": "The reach of a shared management system",
+      "points": [
+        "Centralizing backups and account management freed developers to work on the product. A compatibility problem in that shared tooling could also affect many clusters at once."
+      ],
+      "caption": "A single framework manages thousands of production instances across hundreds of clusters."
+    },
+    {
+      "start": 280,
+      "frame": 16,
+      "title": "How late is too late?",
+      "points": [
+        "With the end of 8.0 support approaching, the team was preparing for its next long-term support release. Waiting for a feature to force the move would leave less time to address incompatibilities."
+      ],
+      "caption": "The slide lists reasons to move to 8.4."
+    },
+    {
+      "start": 398,
+      "frame": 17,
+      "title": "Choosing a rollout window",
+      "points": [
+        "A new LTS release need not go straight into production. The schedule also needs room to stop and investigate problems."
+      ],
+      "caption": "The slide discusses when to move between releases."
+    },
+    {
+      "start": 485,
+      "frame": 24,
+      "title": "What development tests can reveal",
+      "points": [
+        "Configuration and SQL compatibility are only part of the test. A query that still succeeds may use a different plan and take longer."
+      ],
+      "caption": "The checklist focuses on changes developers might see."
+    },
+    {
+      "start": 570,
+      "frame": 25,
+      "title": "Operations tools are database clients too",
+      "points": [
+        "Changes to authentication or replication terminology can affect both server settings and the automation that reads them."
+      ],
+      "caption": "The slide lists operational workflows to validate."
+    },
+    {
+      "start": 690,
+      "frame": 29,
+      "title": "A running server can lock out its administrators",
+      "points": [
+        "An administrator may depend on an authentication method disabled by default in the new environment. The server can start while new logins fail.",
+        "Mudd describes having to change configuration and restart the server to regain access."
+      ],
+      "caption": "The speaker lists upgrade recommendations for replicated systems.",
+      "insight": "Record startup and administrative access as separate checks. An existing session can hide a failure that only appears on reconnect."
+    },
+    {
+      "start": 760,
+      "frame": 30,
+      "title": "Where to run the first test",
+      "points": [
+        "Adding a replica lets the team test the new version without changing the servers currently serving the application."
+      ],
+      "caption": "Lines fan out from a source to several replicas."
+    },
+    {
+      "start": 888,
+      "frame": 31,
+      "title": "Read the topology by role",
+      "points": [
+        "A write primary, an intermediate source and a leaf replica affect different parts of the system when replaced."
+      ],
+      "caption": "The replication diagram shows several tiers of servers."
+    },
+    {
+      "start": 938,
+      "frame": 33,
+      "title": "Move the easiest machines to replace first",
+      "points": [
+        "Test a few replicas, then move the leaves, intermediate servers and finally the primary. Earlier rollouts sometimes took weeks to allow problems to surface.",
+        "An existing 8.0 source can rebuild a replica. Once the primary changes, that fallback is no longer a given."
+      ],
+      "caption": "A warning sign appears beside the risks of the rollout."
+    },
+    {
+      "start": 1050,
+      "frame": 35,
+      "title": "Which clients actually connect?",
+      "points": [
+        "A single server saw several library versions. Mudd used connection attributes in Performance Schema to inventory real clients."
+      ],
+      "caption": "A table breaks down client libraries and versions."
+    },
+    {
+      "start": 1120,
+      "frame": 36,
+      "title": "A second password won’t change the authentication method",
+      "points": [
+        "Adding a password leaves the account’s authentication method unchanged. Check whether each client supports the intended method."
+      ],
+      "caption": "The slide lists grant and authentication considerations."
+    },
+    {
+      "start": 1168,
+      "frame": 37,
+      "title": "When the failover tool lags behind",
+      "points": [
+        "Their existing Orchestrator needed 8.4 support. The team was testing a version adapted with help from Percona.",
+        "Mudd also valued its topology view independently of its failover features."
+      ],
+      "caption": "The Orchestrator logo appears next to the changes needed."
+    },
+    {
+      "start": 1250,
+      "frame": 39,
+      "title": "The cost of custom plugins",
+      "points": [
+        "Authentication, disk usage warnings and audit logging relied on plugins. Rebuilding and testing them belonged on the migration schedule."
+      ],
+      "caption": "The slide lists MySQL plugins."
+    },
+    {
+      "start": 1340,
+      "frame": 42,
+      "title": "Two options for Group Replication",
+      "points": [
+        "Losing a replica is different from losing the group that accepts writes.",
+        "The team was considering upgrading group members last or testing a separate 8.4 group fed by 8.0 before switching over."
+      ],
+      "caption": "A separate slide covers testing a replication group."
+    },
+    {
+      "start": 1384,
+      "frame": 44,
+      "title": "What had actually shipped?",
+      "points": [
+        "Mudd had expected to finish by the conference. Work was still underway, so the talk could offer neither a final timeline nor post-migration results."
+      ],
+      "caption": "The progress slide describes the remaining work."
+    },
+    {
+      "start": 1417,
+      "frame": 45,
+      "title": "Old names resurfaced during cloning",
+      "points": [
+        "Cloning mixed old and new naming conventions for semisynchronous replication plugins. The team reported the problem and adjusted its tools."
+      ],
+      "caption": "The slide collects issues the team had seen."
+    },
+    {
+      "start": 1470,
+      "frame": 46,
+      "title": "A feature request, not a completed migration path",
+      "points": [
+        "Native cloning across major releases could reduce migration work. Mudd described this as a wish, not a procedure his team had used to complete the upgrade."
+      ],
+      "caption": "The speaker lists features he would like to see."
+    },
+    {
+      "start": 1569,
+      "frame": 48,
+      "title": "Q&A on mixed versions",
+      "points": [
+        "The audience asked about replication across versions and which names tooling should use. Mudd was supporting both names while weighing version-specific handling."
+      ],
+      "caption": "The reference slide remains on screen."
+    },
+    {
+      "start": 1685,
+      "frame": null,
+      "title": "What automation hides",
+      "points": [
+        "Business priorities delayed the start. Once the version changed, routine monitoring queries exposed dependencies on old terminology."
+      ],
+      "insight": "Include scheduled jobs and monitoring queries in the inventory. A short trial can miss jobs that run less frequently."
+    },
+    {
+      "start": 1815,
+      "frame": null,
+      "title": "Questions still open at the end",
+      "points": [
+        "The final discussion established no immediate rollback path after the last cutover. An attendee also raised a grant replication issue.",
+        "Mudd said it was too early to report problems the team had yet to encounter."
+      ]
+    }
+  ]
+}

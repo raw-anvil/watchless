@@ -1,0 +1,106 @@
+{
+  "duration": 1943.79,
+  "source": "https://video.fosdem.org/2025/h1301/fosdem-2025-4711-upgrading-to-mysql-8-4-at-booking-com.mp4",
+  "frames": [
+    {
+      "id": 1,
+      "time": 0.02,
+      "file": "assets/0001.webp"
+    },
+    {
+      "id": 10,
+      "time": 135.02,
+      "file": "assets/0010.webp"
+    },
+    {
+      "id": 13,
+      "time": 212.02,
+      "file": "assets/0013.webp"
+    },
+    {
+      "id": 16,
+      "time": 348.02,
+      "file": "assets/0016.webp"
+    },
+    {
+      "id": 17,
+      "time": 398.02,
+      "file": "assets/0017.webp"
+    },
+    {
+      "id": 24,
+      "time": 488.02,
+      "file": "assets/0024.webp"
+    },
+    {
+      "id": 25,
+      "time": 575.02,
+      "file": "assets/0025.webp"
+    },
+    {
+      "id": 29,
+      "time": 692.02,
+      "file": "assets/0029.webp"
+    },
+    {
+      "id": 30,
+      "time": 760.02,
+      "file": "assets/0030.webp"
+    },
+    {
+      "id": 31,
+      "time": 888.01,
+      "file": "assets/0031.webp"
+    },
+    {
+      "id": 33,
+      "time": 983.01,
+      "file": "assets/0033.webp"
+    },
+    {
+      "id": 35,
+      "time": 1085.01,
+      "file": "assets/0035.webp"
+    },
+    {
+      "id": 36,
+      "time": 1121.01,
+      "file": "assets/0036.webp"
+    },
+    {
+      "id": 37,
+      "time": 1169.01,
+      "file": "assets/0037.webp"
+    },
+    {
+      "id": 39,
+      "time": 1253.01,
+      "file": "assets/0039.webp"
+    },
+    {
+      "id": 42,
+      "time": 1346.01,
+      "file": "assets/0042.webp"
+    },
+    {
+      "id": 44,
+      "time": 1387.01,
+      "file": "assets/0044.webp"
+    },
+    {
+      "id": 45,
+      "time": 1417.01,
+      "file": "assets/0045.webp"
+    },
+    {
+      "id": 46,
+      "time": 1470.01,
+      "file": "assets/0046.webp"
+    },
+    {
+      "id": 48,
+      "time": 1569.01,
+      "file": "assets/0048.webp"
+    }
+  ]
+}

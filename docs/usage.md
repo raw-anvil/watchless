@@ -94,7 +94,7 @@ The [main demo](https://raw-anvil.github.io/watchless/) uses [NAVER D2’s first
 
 The [short demo](https://raw-anvil.github.io/watchless/queue.html) uses a bundled eight-second test recording and includes the machine transcript. Both demos share their evidence between languages.
 
-Edit `chapters.json` (Korean) or `chapters.en.json` (English) in `examples/d2-go` or `examples/queue`, then run from the repository root.
+Edit `chapters.json` (Korean) or `chapters.en.json` (English) in the relevant example directory (including `examples/mysql`, `examples/gcc` and `examples/cli`), then run from the repository root.
 
 ```sh
 python3 scripts/refresh_examples.py

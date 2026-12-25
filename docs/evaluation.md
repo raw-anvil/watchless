@@ -2,9 +2,9 @@
 
 ## Three complete talks
 
-We processed the original FOSDEM 2025 MP4s end to end with `prepare --language en --mode slides` and MLX Whisper base in five-minute chunks. The notes below link to the source at chapter boundaries. They omit screenshots and raw speech from the public repository. Timings are truncated to whole seconds.
+We processed the original FOSDEM 2025 MP4s end to end with `prepare --language en --mode slides` and MLX Whisper base in five-minute chunks. The notes below link to the source at chapter boundaries. The [illustrated HTML editions](https://raw-anvil.github.io/watchless/#talks) include 39 selected frames across both languages. The recordings and raw transcripts stay out of the repository. Timings are truncated to whole seconds.
 
-| Korean notes | Duration | Selected frames | Speech segments | Chapters |
+| Korean notes | Duration | Frame candidates | Speech segments | Chapters |
 | --- | ---: | ---: | ---: | ---: |
 | [Booking.com and MySQL](mysql.md) | 32:23 | 50 | 631 | 22 |
 | [GCC switch optimization](gcc.md) | 18:04 | 35 | 193 | 11 |

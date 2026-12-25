@@ -98,3 +98,14 @@ aside p { color: #c9dfdb; font-size: .88rem; }
 #analysis { background: #eaf3ed; color: #183f36; padding: 1rem; border-left: 3px solid #218470; border-radius: 0 10px 10px 0; }
 #analysis strong { font-size: .85rem; }
 #analysis p { margin: .4rem 0 0; line-height: 1.65; }
+
+#talks { margin: 3rem 0; scroll-margin-top: 1.5rem; }
+#talks h2 { font-size: clamp(1.65rem, 4vw, 2.5rem); margin: .5rem 0 1.5rem; }
+.recordings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: .8rem; }
+.recording { display: flex; flex-direction: column; gap: .5rem; padding: .8rem; border: 1px solid #cdd6cd; border-radius: 14px; background: #fff; text-decoration: none; }
+.recording:hover, .recording:focus-visible { border-color: #106655; }
+.recording img { width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 7px; }
+.recording b { font-size: 1.15rem; color: #142f33; }
+.recording span, #talks small { color: #51625f; font-weight: 400; }
+.recording u { margin-top: auto; padding-top: .5rem; text-underline-offset: 3px; }
+@media (max-width: 760px) { .recordings { grid-template-columns: 1fr; } }
