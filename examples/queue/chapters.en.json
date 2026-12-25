@@ -1,0 +1,22 @@
+{
+  "lang": "en",
+  "title": "When the queue fills up",
+  "summary": "The demo follows an order queue from empty to full.",
+  "chapters": [
+    {
+      "start": 0,
+      "title": "Waiting for orders",
+      "frame": 1,
+      "caption": "All eight slots are empty.",
+      "points": ["No orders have arrived yet.", "Three workers are waiting for work."]
+    },
+    {
+      "start": 4,
+      "title": "Handling a full queue",
+      "frame": 2,
+      "caption": "All eight slots are occupied. The slide now reads “slow down requests”.",
+      "highlight": "When the queue fills up, the speaker recommends slowing incoming requests.",
+      "points": ["There is no room for another order.", "The speaker suggests reducing the incoming request rate to prevent delays."]
+    }
+  ]
+}

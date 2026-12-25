@@ -1,0 +1,12 @@
+[
+  {
+    "start": 0.0,
+    "end": 4.0,
+    "text": "The Q is empty, we start with three workers waiting for new orders."
+  },
+  {
+    "start": 4.0,
+    "end": 8.28,
+    "text": "Now the Q is full, we must slow down incoming requests to prevent delays."
+  }
+]
