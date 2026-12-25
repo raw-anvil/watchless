@@ -43,14 +43,14 @@ class DocumentationLinks(unittest.TestCase):
             self.assertIn(unquote(url.fragment), anchors(target))
 
     def test_public_links(self):
-        for pattern in ("*.md", "docs/*.md", ".github/*.md", "examples/queue/*.md"):
+        for pattern in ("*.md", "docs/*.md", ".github/*.md", "examples/*/*.md"):
             for source in ROOT.glob(pattern):
                 for href in re.findall(
                     r"\]\(([^)]+)\)", source.read_text(encoding="utf-8")
                 ):
                     with self.subTest(source=source.name, href=href):
                         self.check_target(source, href)
-        for source in [ROOT / "index.html", *(ROOT / "examples/queue").glob("*.html")]:
+        for source in [*ROOT.glob("*.html"), *ROOT.glob("examples/*/*.html")]:
             soup = BeautifulSoup(source.read_text(encoding="utf-8"), "html.parser")
             for node in soup.select(
                 "[href], [src], [poster], meta[property='og:image']"

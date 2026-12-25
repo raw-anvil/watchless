@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Watchless · From video to illustrated notes</title>
+  <meta name="description" content="Play a short demo and jump between real video frames and the speaker’s explanation. A skill for Codex and Claude Code.">
+  <meta property="og:title" content="Watchless · From video to illustrated notes">
+  <meta property="og:description" content="One video. Real frames, chapter links and speech notes in one offline HTML file.">
+  <meta property="og:image" content="https://raw-anvil.github.io/watchless/examples/queue/assets/0002.webp">
+  <link rel="stylesheet" href="docs/demo.css">
+  <script src="docs/demo.js" defer></script>
+</head>
+<body>
+  <header>
+    <strong><span aria-hidden="true">▶</span> Watchless</strong>
+    <a href="./" data-ko="D2 발표">D2 talk</a>
+    <a id="language" href="?lang=ko" lang="ko">한국어</a>
+    <a href="https://github.com/raw-anvil/watchless">GitHub ↗</a>
+  </header>
+  <main>
+    <h1 data-ko="영상에서 한 장면을 고르면,">Pick a moment.</h1>
+    <h2 data-ko="그때의 설명이 보입니다.">Read what was said.</h2>
+    <p data-ko="아래 장면을 누르면 영상이 그 지점부터 재생됩니다.">Select a chapter to replay that part of the demo.</p>
+    <div class="demo">
+      <video controls playsinline preload="auto" poster="examples/queue/assets/0001.webp" src="examples/queue/talk.mp4">
+        <track kind="captions" src="examples/queue/talk.vtt" srclang="en" label="English">
+      </video>
+      <div id="chapters"></div>
+    </div>
+    <nav>
+      <a class="primary" id="notes" href="examples/queue/index.en.html" data-ko="전체 HTML 열기 ↗">Open full HTML ↗</a>
+      <a id="download" download="watchless.html" href="examples/queue/index.en.html" data-ko="오프라인 저장 ↓">Save offline ↓</a>
+      <a href="examples/queue/talk.mp4" download data-ko="원본 MP4 ↓">Source MP4 ↓</a>
+    </nav>
+    <footer>
+      <a id="install" href="https://github.com/raw-anvil/watchless#install" data-ko="Codex와 Claude Code에 설치하기 ↗">Install for Codex and Claude Code ↗</a>
+      <button id="share" data-ko="데모 링크 복사">Copy demo link</button>
+    </footer>
+  </main>
+</body>
+</html>

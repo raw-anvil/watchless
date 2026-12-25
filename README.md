@@ -2,26 +2,28 @@
 
 **Turn a video into notes you can skim.** Watchless pairs real frames with what the speaker said at that moment. Your agent delivers one HTML file you can read offline.
 
-**[▶ Try the 8-second demo](https://raw-anvil.github.io/watchless/)** · [Open the HTML notes](https://raw-anvil.github.io/watchless/examples/queue/index.en.html) · [Install](#install) · [한국어](README.ko.md)
+**[▶ Explore the NAVER D2 talk](https://raw-anvil.github.io/watchless/)** · [Open the HTML notes](https://raw-anvil.github.io/watchless/examples/d2-go/index.en.html) · [Install](#install) · [한국어](README.ko.md)
 
-### Click a frame to read that chapter
+### A 57-minute engineering talk in seven scenes
 
-[Source MP4](https://raw-anvil.github.io/watchless/examples/queue/talk.mp4) · [Markdown](examples/queue/README.en.md) · [CLI reference](docs/usage.md)
+[NAVER D2](https://d2.naver.com/news/9972986) · [Adopting Go on a live project](https://www.youtube.com/watch?v=B5WKKyPkJxc) · 도경태 and 김기훈 (Samsung SDS) · May 2017
+
+How did a Java team learn Go while shipping on a deadline? Click either frame to open the corresponding notes.
 
 <!-- demo:start -->
-| 00:00 · Waiting for orders | 00:05 · Handling a full queue |
+| 25:51 · From commit to AWS | 49:08 · Why the slide says two days and the speaker says three |
 | --- | --- |
-| [![All eight slots are empty.](examples/queue/assets/0001.webp)](https://raw-anvil.github.io/watchless/examples/queue/index.en.html#c1) | [![All eight slots are occupied. The slide now reads “slow down requests”.](examples/queue/assets/0002.webp)](https://raw-anvil.github.io/watchless/examples/queue/index.en.html#c2) |
-| Three workers are waiting for work. | When the queue fills up, the speaker recommends slowing incoming requests. |
+| [![The diagram connects Git and Jenkins to the test, build and deployment steps on AWS.](examples/d2-go/assets/0081.webp)](https://raw-anvil.github.io/watchless/examples/d2-go/index.en.html#c4) | [![The chart title gives the ACT average as two days.](examples/d2-go/assets/0136.webp)](https://raw-anvil.github.io/watchless/examples/d2-go/index.en.html#c7) |
+| Follow a commit through Jenkins tests and a binary swap on AWS. | Two days was the ACT average. This project took about three days per story. |
 <!-- demo:end -->
 
-Whisper heard “Q”. The slide says “Queue”. The notes use the visual clue and keep the original transcript available in the HTML.
+[Markdown](examples/d2-go/README.en.md) · [8-second sample](https://raw-anvil.github.io/watchless/queue.html) · [CLI reference](docs/usage.md)
 
 ## Install
 
 You’ll need [Node.js](https://nodejs.org/), [uv](https://docs.astral.sh/uv/) and an agent that can inspect images. For YouTube, add [Deno](https://deno.com/) to your path.
 
-Run the install command for your agent in your project. Save the source MP4 from the [demo](https://raw-anvil.github.io/watchless/) as `talk.mp4` into that project and start a new session.
+Run the install command for your agent, then try the prompt in a new session.
 
 ### Codex
 
@@ -30,7 +32,7 @@ npx skills add raw-anvil/watchless --skill watchless -a codex
 ```
 
 ```text
-$watchless Summarize talk.mp4 in English. Show the queue before and after it fills up.
+$watchless https://www.youtube.com/watch?v=B5WKKyPkJxc Explain the deployment pipeline and lead time chart in English HTML with real frames.
 ```
 
 ### Claude Code
@@ -40,15 +42,15 @@ npx skills add raw-anvil/watchless --skill watchless -a claude-code
 ```
 
 ```text
-/watchless Summarize talk.mp4 in English. Show the queue before and after it fills up.
+/watchless https://www.youtube.com/watch?v=B5WKKyPkJxc Explain the deployment pipeline and lead time chart in English HTML with real frames.
 ```
 
-Use `-a codex claude-code` for both agents. Add `-g` for a global install. You can replace `talk.mp4` with a public video URL.
+Use `-a codex claude-code` for both agents. Add `-g` for a global install. You can also supply a local recording path.
 
 ## Reading the notes
 
 - **Skim** the takeaways and jump to the chapter behind each one.
-- **Inspect** the original frame at full size and expand the timestamped transcript.
+- **Inspect** the original frame at full size and expand the transcript when included. The D2 demo shares summaries only.
 - **Replay** a moment using its timestamp when the source player supports seeking.
 
 ## Sources and privacy

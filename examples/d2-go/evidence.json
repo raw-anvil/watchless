@@ -1,0 +1,44 @@
+{
+  "title": "Go를 프로젝트에 적용한다는 것은",
+  "source": "https://www.youtube.com/watch?v=B5WKKyPkJxc",
+  "duration": 3419.5,
+  "language": "ko",
+  "model": "base",
+  "frames": [
+    {
+      "id": 18,
+      "time": 406.0,
+      "file": "assets/0018.webp"
+    },
+    {
+      "id": 28,
+      "time": 521.0,
+      "file": "assets/0028.webp"
+    },
+    {
+      "id": 53,
+      "time": 1048.0,
+      "file": "assets/0053.webp"
+    },
+    {
+      "id": 81,
+      "time": 1551.0,
+      "file": "assets/0081.webp"
+    },
+    {
+      "id": 107,
+      "time": 2206.0,
+      "file": "assets/0107.webp"
+    },
+    {
+      "id": 113,
+      "time": 2369.0,
+      "file": "assets/0113.webp"
+    },
+    {
+      "id": 136,
+      "time": 2948.0,
+      "file": "assets/0136.webp"
+    }
+  ]
+}
