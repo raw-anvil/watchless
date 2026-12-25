@@ -1,5 +1,23 @@
 # What we checked
 
+## Three complete talks
+
+We processed the original FOSDEM 2025 MP4s end to end with `prepare --language en --mode slides` and MLX Whisper base in five-minute chunks. The notes below link to the source at chapter boundaries. They omit screenshots and raw speech from the public repository. Timings are truncated to whole seconds.
+
+| Korean notes | Duration | Selected frames | Speech segments | Chapters |
+| --- | ---: | ---: | ---: | ---: |
+| [Booking.com and MySQL](mysql.md) | 32:23 | 50 | 631 | 22 |
+| [GCC switch optimization](gcc.md) | 18:04 | 35 | 193 | 11 |
+| [CLI design](cli.md) | 24:54 | 48 | 407 | 14 |
+
+We tested the opening in isolation against one question per talk, then checked the relevant slides, speech and closing Q&A. These are the failure modes we found and the evidence needed to correct them.
+
+- **Did the 8.4 rollout finish in weeks?** A sequence of steps can sound like a completed migration. At 15:48 the speaker discusses the procedure and past rollouts. At 23:04 and again after 28:05 he describes work still underway. The brief now states the status and explains why recovery changes at primary cutover.
+- **What does input 3 return?** A formula alone loses the default branch. The slide at 12:53 assumes a power of two in range. The brief contrasts 8 → 3 with 3 → −1. Audience objections to indirect jumps also qualify any speed claim.
+- **Should every command append a friendly last line?** The focus on the prompt at 10:17 would suggest yes. Machine-readable output and the accessibility discussion after 16:45 change that advice. The brief now distinguishes terminal use from a pipeline and proposes a test for both.
+
+These are author self-reviews, not blind comparisons. Whisper garbled some audience questions, especially the GCC performance discussion. We kept the disagreement without attributing a measured speedup. The frame and segment counts describe extraction only. All three recordings are English conference talks from one event.
+
 ## Can a reader find a specific detail?
 
 The [D2 notes](../examples/d2-go/README.en.md) cover a 56:59 presentation. We looked for 15 manually selected terms or aliases near their reference times using [the same matcher](../tests/quality.py) on 946 raw transcript segments and on chapter text. A match uses the segment or chapter start, ignoring the author's interpretation.

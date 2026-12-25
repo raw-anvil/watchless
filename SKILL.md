@@ -58,6 +58,16 @@ Start with a 30-second brief in summary. Explain the problem, decision, reason, 
 
 Default to `points` for chapter notes. Use one concrete fact per string, usually 2–4 per chapter, without bullet prefixes or Markdown. Keep names, numbers, caveats and attribution. For a demo, connect the action to its observed result. For an interview, separate each speaker’s view. Do not pad short scenes or repeat the caption. A chapter may also use a short `summary` for context or instead of points when prose reads better.
 
+### Read the brief on its own
+
+For a substantive technical talk, make the opening useful even if the reader closes the file before chapter one. Write the essential result or decision, why it follows, and one concrete example. Add an optional top-level `takeaway` alongside `summary` and `chapters`. Use it by default when the source supports a meaningful limit and a way to test it. Skip it on simple clips.
+
+- `limit` is a short plain-text qualification. Distinguish a plan from a rollout, a comparison group from a baseline, or an example from a general rule.
+- `check` is the note author's specific test or next decision. Name the input and the observation that would change the conclusion.
+- `starts` is a nonempty list of distinct chapter start seconds copied from the final outline, before any source offset. Include the strongest evidence and the later qualification. The renderer links them to chapters.
+
+Draft the brief, then hide the body and answer three questions from that brief alone. What decision could I make? What concrete mechanism explains it? When would it fail? Fix any answer that relies on looking up a chapter. Check the ending and Q&A for corrections. Reopen linked frames to confirm the slide actually supports the caption, including any omitted guards, units or group labels. If a speaker is still on the previous slide, select a later frame or omit it. Keep any unresolved disagreement explicit. Never imply an independent reader study.
+
 ### Give the reader something to take away
 
 For substantial talks, add an `insight` string to chapters where the evidence supports a useful interpretation. Cover each major decision or trade-off with enough evidence in the notes to follow the reasoning. Connect a concrete observation to a mechanism, then give the reader a way to test it or a condition where the lesson breaks down. For a demo explain how to diagnose an unexpected result. For an interview show where two views lead to different choices. Prefer one revealing detail over generic advice. Skip forced lessons on short or purely descriptive clips.

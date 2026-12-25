@@ -359,5 +359,14 @@
       ],
       "topic": "Q&A"
     }
-  ]
+  ],
+  "takeaway": {
+    "limit": "Two days is the ACT average, not this team's pre-Go baseline. The clock also excludes the PM’s work clarifying stories before developers pick them up.",
+    "check": "Compare similar stories from initial planning to release. Separate time spent clarifying requirements from time waiting for review to see where work moved.",
+    "starts": [
+      1024,
+      2941,
+      3043
+    ]
+  }
 }

@@ -19,6 +19,8 @@ How did a Java team learn Go while shipping on a deadline? Click either frame to
 | Follow a commit through Jenkins tests and a binary swap on AWS. | Two days was the ACT average. This project took about three days per story. |
 <!-- demo:end -->
 
+**Three complete talks in Korean** · [MySQL upgrades](docs/mysql.md) · [GCC and switch](docs/gcc.md) · [CLI design](docs/cli.md) · [Review method](docs/evaluation.md)
+
 [Markdown](examples/d2-go/README.en.md) · [8-second sample](https://raw-anvil.github.io/watchless/queue.html) · [CLI reference](docs/usage.md)
 
 ## Install

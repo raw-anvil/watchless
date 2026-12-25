@@ -85,6 +85,37 @@ def highlights(chapters, offset):
             yield i, stamp(offset + chapter["start"]), chapter["highlight"]
 
 
+def takeaway(doc, offset=0):
+    """Resolve source-relative seconds to durable links after chapter edits."""
+    if "takeaway" not in doc:
+        return
+    block = doc["takeaway"]
+    if not isinstance(block, dict) or any(
+        not has_text(block.get(k)) for k in ("limit", "check")
+    ):
+        raise ValueError("Provide takeaway.limit and takeaway.check")
+    refs = block.get("starts")
+    if (
+        not isinstance(refs, list)
+        or not refs
+        or any(type(t) not in (int, float) for t in refs)
+    ):
+        raise ValueError("Provide takeaway.starts as chapter start seconds")
+    by_start = {c["start"]: i for i, c in enumerate(doc["chapters"], 1)}
+    if any(t not in by_start for t in refs) or len(set(refs)) != len(refs):
+        raise ValueError("Use distinct existing chapter starts for takeaway.starts")
+    labels = {
+        "ko": ("해석할 때 주의할 점", "노트 작성자가 제안하는 확인 방법", "근거 장면"),
+        "ja": ("解釈上の注意", "ノート作成者からの提案", "関連箇所"),
+    }.get(doc.get("lang"), ("Limits", "Note author’s suggested check", "Evidence"))
+    return (
+        labels,
+        block["limit"],
+        block["check"],
+        [(by_start[t], stamp(offset + t)) for t in refs],
+    )
+
+
 def validate(doc, meta, out):
     if (
         not isinstance(doc, dict)
@@ -183,6 +214,12 @@ def write_html(file, out, doc, meta, frames, groups):
 <title>{title}</title><style>{css}</style></head>
 <body><header><small>WATCHLESS　/　{stamp(meta["duration"])}　/　{len(chapters):02}</small>
 <h1>{title}</h1><small>{brief}</small><p>{esc(doc["summary"])}</p>""")
+    if review := takeaway(doc, offset):
+        (limit_label, check_label, evidence_label), limit, check, refs = review
+        links = " · ".join(f'<a href="#c{i}">{time}</a>' for i, time in refs)
+        file.write(
+            f'<aside class="insight"><strong>{limit_label}</strong><p>{esc(limit)}</p><strong>{check_label}</strong><p>{esc(check)}</p>{evidence_label} · {links}</aside>'
+        )
     items = [
         f'<li><a href="#c{i}"><time>{at}</time><span>{esc(text)}</span></a></li>'
         for i, at, text in highlights(chapters, offset)
@@ -244,6 +281,19 @@ def write_bundle(out, doc, meta, frames, groups):
     lines = ["# " + md(doc["title"]), "", md(doc["summary"]), ""]
     selected = set()
     offset = meta.get("offset", 0)
+    anchors = set()
+    if review := takeaway(doc, offset):
+        (limit_label, check_label, evidence_label), limit, check, refs = review
+        anchors = {i for i, _ in refs}
+        links = " · ".join(f"[{time}](#c{i})" for i, time in refs)
+        lines += [
+            f"**{limit_label}** {md(limit)}",
+            "",
+            f"**{check_label}** {md(check)}",
+            "",
+            f"{evidence_label} · {links}",
+            "",
+        ]
     for i, at, text in highlights(doc["chapters"], offset):
         lines.append(f"- [{at}](#c{i}) {md(text)}")
     if lines[-1]:
@@ -251,7 +301,7 @@ def write_bundle(out, doc, meta, frames, groups):
     for i, (c, segments) in enumerate(zip(doc["chapters"], groups), 1):
         if "topic" in c:
             lines += ["## " + md(c["topic"]), ""]
-        if "highlight" in c:
+        if "highlight" in c or i in anchors:
             lines += [f'<a id="c{i}"></a>', ""]
         t = offset + c["start"]
         dest = link(meta["source"], t)

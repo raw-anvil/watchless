@@ -19,6 +19,8 @@ Java 팀이 납기를 지키면서 Go를 도입할 수 있을까? 아래 화면�
 | 커밋 하나가 테스트와 빌드를 거쳐 AWS의 실행 파일을 교체하기까지. | 슬라이드의 2일은 ACT 평균이다. 이 프로젝트에서는 릴리스까지 약 3일이 걸렸다. |
 <!-- demo:end -->
 
+**발표 세 편을 처음부터 끝까지 정리한 한국어 노트** · [MySQL 전환](docs/mysql.md) · [GCC와 switch](docs/gcc.md) · [CLI 설계](docs/cli.md)
+
 [Markdown](examples/d2-go/README.md) · [8초 실습 예시](https://raw-anvil.github.io/watchless/queue.html?lang=ko) · [CLI 사용법](docs/usage.md)
 
 ## 설치
