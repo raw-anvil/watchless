@@ -53,9 +53,11 @@ For a local recording, replace the URL with a path and omit `--item`. Use `--mod
 
 ## Refresh the examples
 
-The [live demo](https://raw-anvil.github.io/watchless/) uses two frames from an eight-second test recording and one local Whisper transcript. Both languages share the same evidence. Whisper heard “Q” where the slide reads “queue”. The notes use the slide to resolve the ambiguity and keep the transcript intact.
+The [main demo](https://raw-anvil.github.io/watchless/) uses [NAVER D2’s first talk](https://d2.naver.com/news/9972986), [Go를 프로젝트에 적용한다는 것은](https://www.youtube.com/watch?v=B5WKKyPkJxc), presented by 도경태 and 김기훈 in May 2017. The full recording was processed locally with Whisper base in Korean. The public example contains seven selected frames and reviewed summaries of the presentation. The raw transcript and video are omitted. Playback uses YouTube. The closing Q&A is not transcribed here.
 
-Edit `chapters.json` (Korean) or `chapters.en.json` (English), then run from the repository root.
+The [short demo](https://raw-anvil.github.io/watchless/queue.html) uses a bundled eight-second test recording and includes the machine transcript. Both demos share their evidence between languages.
+
+Edit `chapters.json` (Korean) or `chapters.en.json` (English) in `examples/d2-go` or `examples/queue`, then run from the repository root.
 
 ```sh
 python3 scripts/refresh_examples.py

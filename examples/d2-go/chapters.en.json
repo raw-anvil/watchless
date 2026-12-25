@@ -1,0 +1,82 @@
+{
+  "lang": "en",
+  "title": "Adopting Go on a live project",
+  "summary": "NAVER D2 Tech Talk · 도경태 and 김기훈, Samsung SDS · May 2017\nHow did a Java team learn Go while shipping on a deadline? Seven moments from the talk trace changes to code review, deployment and the way the team evaluated its learning curve. Timestamps open the original Korean recording.",
+  "chapters": [
+    {
+      "start": 0,
+      "frame": 18,
+      "title": "Learning a language on a deadline",
+      "caption": "A triangle connects the product manager, designer and developers on an ACT team.",
+      "points": [
+        "The Agile Core Team (ACT) at Samsung SDS worked in pairs and shipped in short cycles.",
+        "Learning a language together raised a practical question. How would the team keep delivering while it learned?"
+      ]
+    },
+    {
+      "start": 508,
+      "frame": 28,
+      "title": "What changed in one module",
+      "caption": "The proposed stack lists Go, React and MariaDB.",
+      "points": [
+        "For one module of an AI platform, the team replaced Spring 3 and Angular 2 with Go and React. It kept MariaDB.",
+        "The PM first had to identify the pain point and explain why the proposed architecture would address it."
+      ]
+    },
+    {
+      "start": 1024,
+      "frame": 53,
+      "title": "One reviewer for every merge",
+      "caption": "The slide lists merge requests and reviews, then notes the growing burden on the person merging changes.",
+      "points": [
+        "At first only one person could merge into the development branch. Every change went through review.",
+        "That became harder as the codebase grew. The speaker also described a technique from an earlier project for getting unstuck.",
+        "The team shared one screen and rotated the keyboard every ten minutes. This helped with hard problems but reduced overall throughput."
+      ]
+    },
+    {
+      "start": 1542,
+      "frame": 81,
+      "title": "From commit to AWS",
+      "caption": "The diagram connects Git and Jenkins to the test, build and deployment steps on AWS.",
+      "points": [
+        "In 2017 the team used Glide for dependencies and GoMock and MockGen for testing.",
+        "A commit triggered dependency updates and tests in Jenkins. The team could see coverage on a shared display.",
+        "After the build, the pipeline stopped the service on AWS, copied the binary and restarted it."
+      ],
+      "highlight": "Follow a commit through Jenkins tests and a binary swap on AWS."
+    },
+    {
+      "start": 1636,
+      "frame": 107,
+      "title": "Let the formatter settle the argument",
+      "caption": "The same loop appears before and after go fmt.",
+      "points": [
+        "The developers knew Java and its Spring ecosystem. Moving to Go meant revisiting syntax and team conventions.",
+        "The speaker shows a one-line loop reformatted across multiple lines. Reviewers could spend less time debating spaces and line breaks."
+      ]
+    },
+    {
+      "start": 2313,
+      "frame": 113,
+      "title": "What makes a Duck in Go?",
+      "caption": "The example shows a Duck interface, a DonaldDuck struct and a Quack method.",
+      "points": [
+        "In the Java version the class explicitly declares the interface it implements.",
+        "In Go, DonaldDuck has the Quack method required by Duck. It can be assigned to a Duck variable without an implements declaration."
+      ]
+    },
+    {
+      "start": 2941,
+      "frame": 136,
+      "title": "Why the slide says two days and the speaker says three",
+      "caption": "The chart title gives the ACT average as two days.",
+      "points": [
+        "Lead time ran from picking up a user story to releasing it. A major UI change was one reason for a spike.",
+        "The speaker considered roughly three days reasonable given the learning curve. These figures do not establish a speedup from adopting Go.",
+        "The PM also wrote more detailed stories so developers learning the stack would have less guesswork about requirements."
+      ],
+      "highlight": "Two days was the ACT average. This project took about three days per story."
+    }
+  ]
+}
