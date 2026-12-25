@@ -112,7 +112,7 @@ def prepare(args, group, tmp):
     key = hashlib.sha256(
         json.dumps(
             [
-                "preview-v2",
+                "preview-v3",
                 group,
                 args.model,
                 args.language,

@@ -48,7 +48,7 @@ uv run --python 3.11 scripts/watchless.py prepare "$VIDEO" --item 1 --language k
 uv run --python 3.11 scripts/watchless.py render watchless-notes
 ```
 
-For a local recording, replace the URL with a path and omit `--item`. Use `--model tiny` for a smoke test, `base` by default, or `small` for a larger model. Set `--step` in seconds to adjust sampling. Only supply `--language` for a known spoken language.
+For a local recording, replace the URL with a path and omit `--item`. Use `--model tiny` for a smoke test, `base` by default, or `small` for a larger model. For rapid slides, try `--step 0.5` in a new directory. The sampler normally waits for two sample intervals between picks and skips large transitions until they settle. Shorter intervals can generate more images. Only supply `--language` for a known spoken language.
 
 ## Refresh the examples
 

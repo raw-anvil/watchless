@@ -19,7 +19,8 @@ def frames(video, out, step):
     (out / "assets").mkdir()
     picks = []
     last = selected = None
-    target = end = 0
+    next_tick = end = 0
+    selected_tick = None
     with av.open(str(video)) as container:
         if not container.streams.video:
             raise ValueError("The source has no video track")
@@ -33,9 +34,11 @@ def frames(video, out, step):
                 continue
             t = max(0, float(frame.time) - origin)
             end = t
-            if t + 0.001 < target:
+            # Anchor samples to the recording so fractional frame rates don't drift.
+            tick = int((t + 0.001) / step)
+            if tick < next_tick:
                 continue
-            target = t + step
+            next_tick = tick + 1
             thumb = (
                 frame.reformat(width=96, height=54, format="rgb24")
                 .to_ndarray()
@@ -47,10 +50,11 @@ def frames(video, out, step):
                 continue
             if selected is not None:
                 age = t - picks[-1]["time"]
-                if age < max(1.5, 2 * step) or (moving and age < 8):
+                if tick - selected_tick < 2 or (moving and age < 8):
                     continue
                 if np.abs(thumb - selected).mean() < 3:
                     continue
+            selected_tick = tick
             selected = thumb
             idx = len(picks) + 1
             name = f"assets/{idx:04d}.webp"
