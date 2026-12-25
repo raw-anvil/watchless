@@ -88,21 +88,33 @@ class Watchless(unittest.TestCase):
                 self.assertEqual(report.link(source, 5.8), expected)
                 self.assertEqual(report.link(expected, 5.8), expected)
 
+    @staticmethod
+    def make_slides(folder, colors, rate=4):
+        video = folder / "fixture.mp4"
+        with av.open(str(video), "w") as container:
+            stream = container.add_stream("mpeg4", rate=rate)
+            stream.width, stream.height = 320, 180
+            for color in colors:
+                slide = Image.new("RGB", (320, 180), color)
+                slide.paste("white", (30, 30, 140, 70))
+                for _ in range(rate):
+                    for packet in stream.encode(av.VideoFrame.from_image(slide)):
+                        container.mux(packet)
+            for packet in stream.encode():
+                container.mux(packet)
+        return video
+
+    def test_fast_slides(self):
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d)
+            video = self.make_slides(folder, ["red", "blue", "green", "orange"])
+            picks, _ = frames(video, folder, 0.5)
+            self.assertEqual([int(p["time"]) for p in picks], [0, 1, 2, 3])
+
     def test_scene_change(self):
         with tempfile.TemporaryDirectory() as d:
             folder = Path(d)
-            video = folder / "fixture.mp4"
-            with av.open(str(video), "w") as c:
-                stream = c.add_stream("mpeg4", rate=4)
-                stream.width, stream.height = 320, 180
-                for i in range(32):
-                    frame = av.VideoFrame.from_image(
-                        Image.new("RGB", (320, 180), "red" if i < 16 else "blue")
-                    )
-                    for pkt in stream.encode(frame):
-                        c.mux(pkt)
-                for pkt in stream.encode():
-                    c.mux(pkt)
+            video = self.make_slides(folder, ["red"] * 4 + ["blue"] * 4)
             picks, duration = frames(video, folder, 1)
             self.assertEqual(len(picks), 2)
             self.assertTrue(4 <= picks[1]["time"] <= 6)
