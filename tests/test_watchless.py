@@ -1,0 +1,108 @@
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import av
+import report
+import watchless as w
+from PIL import Image
+
+
+class Watchless(unittest.TestCase):
+    def test_collection(self):
+        html = '<li>발표 영상: <a href="http://tv.naver.com/v/1">A</a><a href="https://youtu.be/test">B</a></li><video><source src="/next.mp4"></video>'
+        self.assertEqual(
+            w.discover(html, "https://d2.naver.com/news/123"),
+            [
+                ["https://youtu.be/test", "https://tv.naver.com/v/1"],
+                ["https://d2.naver.com/next.mp4"],
+            ],
+        )
+
+    def test_embeds(self):
+        self.assertEqual(
+            w.discover(
+                '<iframe src="//player.vimeo.com/video/42"></iframe><a href="javascript:alert(1)">bad</a>',
+                "https://example.org",
+            ),
+            [["https://player.vimeo.com/video/42"]],
+        )
+
+    def test_links(self):
+        self.assertEqual(
+            report.link("https://www.youtube.com/watch?v=x", 65.1),
+            "https://www.youtube.com/watch?v=x&t=65s",
+        )
+        self.assertEqual(report.stamp(3723), "01:02:03")
+        self.assertIsNone(w.public_url("https://example.org/clip.mp4?token=x"))
+        with self.assertRaises(ValueError):
+            report.link("javascript:alert(1)", 0)
+
+    def test_scene_change(self):
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d)
+            video = folder / "fixture.mp4"
+            with av.open(str(video), "w") as c:
+                stream = c.add_stream("mpeg4", rate=4)
+                stream.width, stream.height = 320, 180
+                for i in range(32):
+                    frame = av.VideoFrame.from_image(
+                        Image.new("RGB", (320, 180), "red" if i < 16 else "blue")
+                    )
+                    for pkt in stream.encode(frame):
+                        c.mux(pkt)
+                for pkt in stream.encode():
+                    c.mux(pkt)
+            picks, duration = w.frames(video, folder, 1)
+            self.assertEqual(len(picks), 2)
+            self.assertTrue(4 <= picks[1]["time"] <= 6)
+            self.assertTrue((folder / "sheet-001.jpg").exists())
+            self.assertAlmostEqual(duration, 8, places=1)
+
+    def test_render(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            w.save(
+                p / "evidence.json",
+                {
+                    "source": None,
+                    "duration": 12,
+                    "frames": [{"id": 1, "file": "assets/0001.webp", "time": 6}],
+                },
+            )
+            (p / "assets").mkdir()
+            Image.new("RGB", (20, 20)).save(p / "assets/0001.webp")
+            w.save(
+                p / "transcript.json",
+                [{"start": 6, "end": 8, "text": "<script>alert(1)</script>"}],
+            )
+            doc = {
+                "title": "test",
+                "summary": "overview",
+                "chapters": [
+                    {"start": 0, "frame": None, "summary": "first", "title": "intro"},
+                    {
+                        "start": 6,
+                        "frame": 1,
+                        "caption": "example",
+                        "title": "second",
+                        "summary": "second",
+                    },
+                ],
+            }
+            w.save(p / "chapters.json", doc)
+            report.render(p)
+            page = (p / "index.html").read_text(encoding="utf-8")
+            self.assertNotIn("<script>", page)
+            self.assertIn("assets/0001.webp", page)
+            self.assertIn("00:00:06", (p / "README.md").read_text(encoding="utf-8"))
+            doc["chapters"][1]["start"] = 8
+            w.save(p / "chapters.json", doc)
+            with self.assertRaisesRegex(ValueError, "outside chapter"):
+                report.render(p)
+
+    def test_wrong_source(self):
+        with self.assertRaises(ValueError):
+            w.sources("file:///etc/example.mp4")

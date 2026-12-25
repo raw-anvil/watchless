@@ -1,0 +1,4 @@
+interface:
+  display_name: "Watchless"
+  short_description: "Pair video screenshots with timestamped speech notes"
+  default_prompt: "Use $watchless to turn this video into illustrated notes with a summary for each chapter."
