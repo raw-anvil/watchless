@@ -19,7 +19,14 @@ How did a Java team learn Go while shipping on a deadline? Click either frame to
 | Follow a commit through Jenkins tests and a binary swap on AWS. | Two days was the ACT average. This project took about three days per story. |
 <!-- demo:end -->
 
-**Three complete talks in Korean** · [MySQL upgrades](docs/mysql.md) · [GCC and switch](docs/gcc.md) · [CLI design](docs/cli.md) · [Review method](docs/evaluation.md)
+### FOSDEM 2025 · Illustrated HTML notes
+
+| [MySQL 8.4 at Booking.com](https://raw-anvil.github.io/watchless/examples/mysql/index.en.html) | [GCC and switch statements](https://raw-anvil.github.io/watchless/examples/gcc/index.en.html) | [Designing a CLI](https://raw-anvil.github.io/watchless/examples/cli/index.en.html) |
+| --- | --- | --- |
+| [![MySQL 8.4 at Booking.com](examples/mysql/assets/0030.webp)](https://raw-anvil.github.io/watchless/examples/mysql/index.en.html) | [![GCC and switch statements](examples/gcc/assets/0021.webp)](https://raw-anvil.github.io/watchless/examples/gcc/index.en.html) | [![Designing a CLI](examples/cli/assets/0037.webp)](https://raw-anvil.github.io/watchless/examples/cli/index.en.html) |
+| 32:23 · [English](https://raw-anvil.github.io/watchless/examples/mysql/index.en.html) · [한국어](https://raw-anvil.github.io/watchless/examples/mysql/index.html) | 18:04 · [English](https://raw-anvil.github.io/watchless/examples/gcc/index.en.html) · [한국어](https://raw-anvil.github.io/watchless/examples/gcc/index.html) | 24:54 · [English](https://raw-anvil.github.io/watchless/examples/cli/index.en.html) · [한국어](https://raw-anvil.github.io/watchless/examples/cli/index.html) |
+
+Simon Mudd · Filip Kastl · Hartmut Obendorf · [FOSDEM 2025](https://video.fosdem.org/2025/) · [CC BY 2.0 BE](https://creativecommons.org/licenses/by/2.0/be/) · [Review method](docs/evaluation.md)
 
 [Markdown](examples/d2-go/README.en.md) · [8-second sample](https://raw-anvil.github.io/watchless/queue.html) · [CLI reference](docs/usage.md)
 

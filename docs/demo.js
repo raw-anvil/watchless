@@ -10,6 +10,7 @@ const clock = seconds => new Date(seconds * 1000).toISOString().slice(14, 19);
 notes.href = document.querySelector("#download").href = folder + "/index" + suffix + ".html";
 if (korean) {
   document.documentElement.lang = "ko";
+  for (const link of document.querySelectorAll("[data-ko-href]")) link.href = link.dataset.koHref;
   document.title = video ? "Watchless · 영상으로 보는 요약 노트" : "Watchless · Codex와 Claude Code로 만드는 영상 노트";
   for (const item of document.querySelectorAll("[data-ko]")) item.textContent = item.dataset.ko;
   document.querySelector("#install").href = "https://github.com/raw-anvil/watchless/blob/main/README.ko.md#설치";

@@ -1,0 +1,51 @@
+{
+  "duration": 1494.18,
+  "source": "https://video.fosdem.org/2025/k3201/fosdem-2025-4832-cli-design-for-designers-and-developers.mp4",
+  "frames": [
+    {
+      "id": 6,
+      "time": 95.02,
+      "file": "assets/0006.webp"
+    },
+    {
+      "id": 17,
+      "time": 162.02,
+      "file": "assets/0017.webp"
+    },
+    {
+      "id": 26,
+      "time": 376.01,
+      "file": "assets/0026.webp"
+    },
+    {
+      "id": 27,
+      "time": 446.01,
+      "file": "assets/0027.webp"
+    },
+    {
+      "id": 30,
+      "time": 566.01,
+      "file": "assets/0030.webp"
+    },
+    {
+      "id": 31,
+      "time": 617.01,
+      "file": "assets/0031.webp"
+    },
+    {
+      "id": 33,
+      "time": 735.01,
+      "file": "assets/0033.webp"
+    },
+    {
+      "id": 37,
+      "time": 865.01,
+      "file": "assets/0037.webp"
+    },
+    {
+      "id": 39,
+      "time": 883.01,
+      "file": "assets/0039.webp"
+    }
+  ]
+}

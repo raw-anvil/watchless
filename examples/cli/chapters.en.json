@@ -1,0 +1,146 @@
+{
+  "lang": "en",
+  "title": "Where should the most important line of CLI output go?",
+  "summary": "FOSDEM 2025 · Hartmut Obendorf · CC BY 2.0 BE\nAfter a long command finishes, the user is looking near the next prompt. That makes the last lines a good place for the outcome and next action. But when another program consumes the output, a friendly extra line can become stray data.",
+  "takeaway": {
+    "limit": "If color or a disappearing progress indicator carries the only success or failure signal, someone reading the log later may miss it. The speaker also acknowledged unfinished work on announcing state changes to screen readers.",
+    "check": "Run the same command in a terminal and redirect its output to a file. Can you diagnose the failure and retry from the last few lines? Can the same parser still read the machine-oriented output?",
+    "starts": [
+      617,
+      685,
+      1005
+    ]
+  },
+  "chapters": [
+    {
+      "start": 0,
+      "frame": 6,
+      "title": "Commands are interfaces",
+      "points": [
+        "The command line began as an interactive way to receive a response. A user who misreads the result may choose the wrong next command."
+      ],
+      "caption": "A comic appears beneath a question about CLI design."
+    },
+    {
+      "start": 120,
+      "frame": 17,
+      "title": "What developers and designers each bring",
+      "points": [
+        "Developers understand implementation constraints. Designers ask what the user needs to accomplish.",
+        "Even experts would rather not relearn an occasional command every time."
+      ],
+      "caption": "A terminal prompt uses color to separate information."
+    },
+    {
+      "start": 297,
+      "frame": 26,
+      "title": "What remains after a command finishes?",
+      "points": [
+        "Graphical interfaces often keep the current state visible. A CLI must communicate what changed between one command and the next."
+      ],
+      "caption": "The slide lists areas where design can help."
+    },
+    {
+      "start": 440,
+      "frame": 27,
+      "title": "Map the concepts before listing commands",
+      "points": [
+        "Identify the things the tool manages and what people can do with them. Users infer the tool’s capabilities from its command structure."
+      ],
+      "caption": "The slide separates objects and actions."
+    },
+    {
+      "start": 490,
+      "frame": 30,
+      "title": "Keep the first help screen focused",
+      "points": [
+        "Canonical uses short verbs for core tasks and groups more advanced commands.",
+        "A new user should be able to infer the tool’s purpose from just a few commands."
+      ],
+      "caption": "The help text groups commands by purpose."
+    },
+    {
+      "start": 617,
+      "frame": 31,
+      "title": "Why the last line gets more attention",
+      "points": [
+        "Long output pushes the first line off screen. What stays just above the prompt matters.",
+        "A table for human readers and one passed to another program have different requirements."
+      ],
+      "caption": "The slide covers layout and feedback."
+    },
+    {
+      "start": 685,
+      "frame": null,
+      "title": "Quiet and verbose modes",
+      "points": [
+        "Every verbosity level needs its own decisions about what information survives. Routine use and troubleshooting call for different details."
+      ],
+      "insight": "Trigger the same error in normal and verbose modes. The normal output should still tell the user what to try next."
+    },
+    {
+      "start": 734,
+      "frame": 33,
+      "title": "Compressing progress across several tasks",
+      "points": [
+        "When several tasks run together, distinguish the progress of each task from the progress of the entire operation."
+      ],
+      "caption": "The slide shows multiple progress indicators."
+    },
+    {
+      "start": 768,
+      "frame": 37,
+      "title": "Turn an input error into a next step",
+      "points": [
+        "A tool can suggest a similar command when it does not recognize a word. In the example Ubuntu cannot find docker, so it offers package names and installation commands."
+      ],
+      "caption": "Ubuntu suggests ways to install a missing command."
+    },
+    {
+      "start": 883,
+      "frame": 39,
+      "title": "When developers don’t see the problem",
+      "points": [
+        "In the Q&A, Obendorf suggests bringing developers together with users to watch how they work. He cautions that this approach may not always help."
+      ],
+      "caption": "The slide compares levels of detail."
+    },
+    {
+      "start": 1005,
+      "frame": null,
+      "title": "Don’t depend on color or transient output",
+      "points": [
+        "Redrawing the screen or adding color can help readers scan progress. The meaning must survive when those cues are unavailable.",
+        "Announcing changes to screen readers still needs further work."
+      ]
+    },
+    {
+      "start": 1150,
+      "frame": null,
+      "title": "Would removing short flags make commands easier to share?",
+      "points": [
+        "An attendee argues that long names communicate intent. Obendorf also wants to preserve convenience for frequent manual use.",
+        "The compromise is to give every short flag a long form and reserve abbreviations for common options."
+      ]
+    },
+    {
+      "start": 1290,
+      "frame": null,
+      "title": "The cost of putting verbs first",
+      "points": [
+        "Canonical emphasizes the action. An attendee points out that starting with the object makes it easier to narrow down actions through completion.",
+        "Obendorf describes suggesting suitable actions even when the user types the object first."
+      ]
+    },
+    {
+      "start": 1410,
+      "frame": null,
+      "title": "Should the CLI mirror the API?",
+      "points": [
+        "APIs often separate domains by object. A CLI can instead start with the action the user has in mind.",
+        "Coupling the two could force a change to one whenever the other evolves. The team chose to let them evolve independently."
+      ],
+      "insight": "If an internal API splits in two while the user’s task stays the same, ask whether the user should have to run two commands."
+    }
+  ]
+}

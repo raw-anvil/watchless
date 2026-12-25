@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 from pathlib import Path
 from shutil import copyfile, copytree
 from tempfile import TemporaryDirectory
@@ -9,7 +10,8 @@ from tempfile import TemporaryDirectory
 from report import md, render, stamp
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
-DEMOS = ("queue", "d2-go", "coding", "interview", "walk")
+FOSDEM = ("mysql", "gcc", "cli")
+DEMOS = ("queue", "d2-go", "coding", "interview", "walk", *FOSDEM)
 SITE = "https://raw-anvil.github.io/watchless/"
 SUFFIXES = ("", ".en")
 
@@ -51,6 +53,27 @@ def build(folder, suffix, demo):
         )
         yield updated, readme
     render(folder, bundle=True)
+    if demo.name in FOSDEM:
+        source = json.loads((folder / "evidence.json").read_text())["source"]
+        if not re.fullmatch(
+            r"https://video\.fosdem\.org/2025/[a-z0-9_-]+/[a-z0-9_-]+\.mp4", source
+        ):
+            raise ValueError("Unexpected FOSDEM recording URL")
+        license_url = "https://creativecommons.org/licenses/by/2.0/be/"
+        label = "Video frames" if suffix else "발표 화면"
+        page = folder / "index.html"
+        credit = f'<p><a href="{source}">{label} · FOSDEM 2025</a> · <a href="{license_url}">CC BY 2.0 BE</a></p>'
+        page.write_text(
+            page.read_text(encoding="utf-8").replace(
+                "</header>", credit + "</header>", 1
+            ),
+            encoding="utf-8",
+        )
+        notes = folder / "README.md"
+        with notes.open("a", encoding="utf-8") as file:
+            file.write(
+                f"\n[{label} · FOSDEM 2025]({source}) · [CC BY 2.0 BE]({license_url})\n"
+            )
     for stem, ext in (("index", "html"), ("README", "md")):
         yield folder / f"{stem}.{ext}", demo / f"{stem}{suffix}.{ext}"
 

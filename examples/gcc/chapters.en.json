@@ -1,0 +1,123 @@
+{
+  "lang": "en",
+  "title": "When can GCC turn a switch into arithmetic?",
+  "summary": "FOSDEM 2025 · Filip Kastl · CC BY 2.0 BE\nWhen every case assigns a constant, GCC can look up the result or compute it directly. Inputs like 1, 2, 4 and 8 become consecutive indices 0, 1, 2 and 3 when expressed as powers of two. If the result is the exponent itself, even the table can disappear.",
+  "takeaway": {
+    "limit": "The example accepts only powers of two from 1 to 64. Input 8 should return 3, but input 3 must take the default branch and return −1. An integer logarithm alone loses that distinction. The audience also challenged claims about jump table speed.",
+    "check": "Before rewriting the switch, test the default cases. Compare the generated code under identical compiler flags and measure it with a realistic distribution of inputs.",
+    "starts": [
+      160,
+      759,
+      900
+    ]
+  },
+  "chapters": [
+    {
+      "start": 0,
+      "frame": 7,
+      "title": "Count the gaps as well as the cases",
+      "points": [
+        "The same number of cases can require a much larger table if the values are spread out.",
+        "A sequential search does more comparisons when the match comes last or no case matches."
+      ],
+      "caption": "The slide marks the input variable and gaps between the smallest and largest values."
+    },
+    {
+      "start": 160,
+      "frame": 9,
+      "title": "Look at the assignments on the right",
+      "points": [
+        "Both take powers of two. One returns arbitrary constants and the other returns the exponent.",
+        "The spacing of the inputs and the pattern in the outputs explain why the optimizations differ."
+      ],
+      "caption": "Two switch statements appear side by side."
+    },
+    {
+      "start": 200,
+      "frame": 10,
+      "title": "From constant assignments to a lookup",
+      "points": [
+        "When each branch assigns a constant to the same variable, the input can index a table of results.",
+        "A few missing cases are manageable. A wide, sparse range wastes space."
+      ],
+      "caption": "The assignments on the left become a table and a lookup on the right."
+    },
+    {
+      "start": 295,
+      "frame": 11,
+      "title": "When the table follows a pattern",
+      "points": [
+        "Here the result is 3 × i + 5, so multiplication and addition can replace the load.",
+        "The linear transformation described in the talk requires a range without gaps."
+      ],
+      "caption": "The results increase by a fixed amount."
+    },
+    {
+      "start": 371,
+      "frame": 15,
+      "title": "Choosing between different blocks of code",
+      "points": [
+        "Split the candidates around a pivot and repeat on the remaining range. Each comparison can eliminate several candidates."
+      ],
+      "caption": "A tree branches on the result of each comparison."
+    },
+    {
+      "start": 464,
+      "frame": 16,
+      "title": "What goes into a jump table?",
+      "points": [
+        "The earlier table stored results. A jump table stores destinations in the code.",
+        "The input selects a destination. Large gaps can make this approach expensive too."
+      ],
+      "caption": "The code on the right contains an indirect jump."
+    },
+    {
+      "start": 550,
+      "frame": 17,
+      "title": "When several cases do the same thing",
+      "points": [
+        "The question reduces to set membership. Set one bit per accepted value and test the corresponding bit."
+      ],
+      "caption": "Several cases lead to one block, alongside a bit pattern."
+    },
+    {
+      "start": 626,
+      "frame": 19,
+      "title": "Turn sparse powers of two into consecutive indices",
+      "points": [
+        "The exponents form a contiguous range that can index the first example’s result table.",
+        "Kastl explains that some checks are omitted from the slide."
+      ],
+      "caption": "The second switch uses exponents in place of the original powers of two.",
+      "insight": "Try zero, three and the next power of two beyond the accepted range. All three should still reach the original default branch."
+    },
+    {
+      "start": 759,
+      "frame": 21,
+      "title": "Why the second table disappears",
+      "points": [
+        "For input 8, the first example returns 2 and the second returns 3. The second answer is exactly the exponent just computed. For valid inputs there is nothing left to look up."
+      ],
+      "caption": "The slide combines exponential and linear transformations."
+    },
+    {
+      "start": 820,
+      "frame": null,
+      "title": "Can an if chain benefit too?",
+      "points": [
+        "In the Q&A, Kastl explains that GCC can turn some chains of conditions into switches internally.",
+        "The exponent transformation shown here is specific to base two. The talk did not extend it to arbitrary geometric sequences."
+      ]
+    },
+    {
+      "start": 900,
+      "frame": 28,
+      "title": "Revisiting jump tables in the Q&A",
+      "points": [
+        "An attendee questions the real cost of indirect jumps. Kastl acknowledges that GCC can choose a comparison tree even when a jump table is possible.",
+        "The talk presents no controlled measurements that establish a universal winner."
+      ],
+      "caption": "Kastl returns to the jump table slide."
+    }
+  ]
+}

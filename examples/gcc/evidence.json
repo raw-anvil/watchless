@@ -1,0 +1,56 @@
+{
+  "duration": 1084.76,
+  "source": "https://video.fosdem.org/2025/k3201/fosdem-2025-4547-optimizing-switch-statements-overview-and-what-s-new.mp4",
+  "frames": [
+    {
+      "id": 7,
+      "time": 41.02,
+      "file": "assets/0007.webp"
+    },
+    {
+      "id": 9,
+      "time": 169.02,
+      "file": "assets/0009.webp"
+    },
+    {
+      "id": 10,
+      "time": 203.02,
+      "file": "assets/0010.webp"
+    },
+    {
+      "id": 11,
+      "time": 295.02,
+      "file": "assets/0011.webp"
+    },
+    {
+      "id": 15,
+      "time": 371.02,
+      "file": "assets/0015.webp"
+    },
+    {
+      "id": 16,
+      "time": 468.02,
+      "file": "assets/0016.webp"
+    },
+    {
+      "id": 17,
+      "time": 553.02,
+      "file": "assets/0017.webp"
+    },
+    {
+      "id": 19,
+      "time": 690.02,
+      "file": "assets/0019.webp"
+    },
+    {
+      "id": 21,
+      "time": 773.02,
+      "file": "assets/0021.webp"
+    },
+    {
+      "id": 28,
+      "time": 1007.02,
+      "file": "assets/0028.webp"
+    }
+  ]
+}
