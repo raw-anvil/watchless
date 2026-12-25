@@ -4,27 +4,51 @@
 
 [English](README.md) · [예시 읽기](examples/queue/README.md) · [설치](#설치) · [CLI 사용법](docs/usage.md)
 
+### 8초 영상으로 보는 예시
+
+[원본 영상 받기 · MP4](examples/queue/talk.mp4?raw=true) · [요약 읽기](examples/queue/README.md) · [HTML 받기](examples/queue/index.html?raw=true)
+
+| 00:00 · 주문 대기 | 00:05 · 대기열 포화 |
+| --- | --- |
+| ![빈 대기열](examples/queue/assets/0001.webp) | ![가득 찬 대기열](examples/queue/assets/0002.webp) |
+| 작업자 세 명이 새 주문을 기다립니다. | 발표자는 처리 지연을 막기 위해 새 요청을 받는 속도를 낮추자고 제안합니다. |
+
+Whisper가 ‘Q’라고 받아쓴 단어를 화면과 대조해 ‘대기열’로 정리했습니다. 원래 전사문은 HTML에서 펼쳐 볼 수 있습니다.
+
+<details>
+<summary>HTML 결과 화면 보기</summary>
+
 [![대기열 그림과 발표자의 설명, 해당 장면으로 연결되는 핵심 요약](examples/preview.png)](examples/queue/README.md)
 
-위 예시는 8초짜리 실습 영상입니다. Whisper가 ‘Q’라고 받아쓴 단어가 슬라이드에는 ‘Queue’로 나옵니다. 에이전트는 두 내용을 대조해 ‘대기열’로 정리합니다. **음성 전사**를 펼치면 원래 인식한 문장도 볼 수 있습니다.
+</details>
 
 ## 설치
 
 [Node.js](https://nodejs.org/)와 [uv](https://docs.astral.sh/uv/), 이미지를 읽을 수 있는 에이전트가 필요합니다. YouTube 영상을 처리하려면 [Deno](https://deno.com/)도 설치하세요.
 
+프로젝트 폴더에서 사용하는 도구에 맞는 명령을 실행하세요. 위 영상을 같은 폴더에 `talk.mp4`로 저장한 뒤 새 세션에서 예시를 실행하세요.
+
+### Codex
+
 ```sh
-npx skills add raw-anvil/watchless --skill watchless -a codex claude-code
+npx skills add raw-anvil/watchless --skill watchless -a codex
 ```
 
-사용하는 에이전트 이름만 남겨도 됩니다. 모든 프로젝트에서 쓰려면 `-g`를 붙이세요. 설치한 뒤 새 세션에서 이렇게 요청해 보세요.
+```text
+$watchless talk.mp4를 한국어로 정리해 줘. 대기열이 차기 전과 후를 화면과 함께 보여 줘.
+```
 
-**기술 발표**
+### Claude Code
 
-> watchless로 https://d2.naver.com/news/9972986 의 첫 번째 발표를 한국어로 정리해 줘. 발표자가 어떤 설계를 왜 선택했는지 관련 슬라이드와 함께 보여 줘.
+```sh
+npx skills add raw-anvil/watchless --skill watchless -a claude-code
+```
 
-**로컬 실습 영상**
+```text
+/watchless talk.mp4를 한국어로 정리해 줘. 대기열이 차기 전과 후를 화면과 함께 보여 줘.
+```
 
-> watchless로 ./demo.mp4를 정리해 줘. 완성된 코드와 테스트 실행 결과를 별도 장면으로 나눠 줘. HTML과 마크다운 묶음도 같이 줘.
+두 도구에 함께 설치하려면 `-a codex claude-code`를 쓰세요. 전역 설치는 `-g`를 추가하세요. `talk.mp4` 대신 공개 영상 URL을 넣어도 됩니다.
 
 ## 결과물 읽기
 
