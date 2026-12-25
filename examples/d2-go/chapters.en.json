@@ -1,7 +1,7 @@
 {
   "lang": "en",
   "title": "Adopting Go on a live project",
-  "summary": "NAVER D2 Tech Talk · 도경태 and 김기훈, Samsung SDS · May 2017\nHow did a Java team learn Go while shipping on a deadline? The talk and Q&A trace changes to code review, deployment and the way the team evaluated its learning curve. Timestamps open the original Korean recording.",
+  "summary": "NAVER D2 Tech Talk · 도경태 and 김기훈, Samsung SDS · May 2017\nTo meet a deadline while learning Go, the team limited the switch to one module. Early reviews shared knowledge but made one person responsible for every merge. Stories took about three days to ship against an ACT average of two. The PM accepted that learning cost. The comparison does not show that Go was faster.",
   "chapters": [
     {
       "start": 0,
@@ -11,7 +11,8 @@
       "points": [
         "The speakers revisit one project from two roles.",
         "The PM had to win support and meet a deadline. Developers had to leave familiar Java tools behind."
-      ]
+      ],
+      "topic": "Team practices"
     },
     {
       "start": 175,
@@ -60,7 +61,8 @@
       "caption": "The proposed stack lists Go, React and MariaDB.",
       "points": [
         "For one module of an AI platform, the team replaced Spring 3 and Angular 2 with Go and React. It kept MariaDB."
-      ]
+      ],
+      "topic": "Migration decision"
     },
     {
       "start": 571,
@@ -110,7 +112,8 @@
       "points": [
         "At first only one person could merge into the development branch. Every change went through review.",
         "As the codebase grew, the single reviewer became a bottleneck."
-      ]
+      ],
+      "topic": "Collaboration"
     },
     {
       "start": 1149,
@@ -130,7 +133,8 @@
       "points": [
         "The team considered how much a framework should handle and what to assemble separately.",
         "Since tests were part of every change, the team also needed a way to generate test doubles for dependencies."
-      ]
+      ],
+      "topic": "Tooling and deployment"
     },
     {
       "start": 1360,
@@ -171,7 +175,8 @@
       "points": [
         "The developers and neighboring teams already knew Java and its ecosystem.",
         "Adopting Go meant relearning conventions and framework choices along with syntax."
-      ]
+      ],
+      "topic": "Java vs Go"
     },
     {
       "start": 1842,
@@ -240,7 +245,8 @@
       "points": [
         "Two snippets run the same print operation concurrently.",
         "The Go version prefixes a function call with go to start a goroutine."
-      ]
+      ],
+      "topic": "Testing and APIs"
     },
     {
       "start": 2466,
@@ -300,7 +306,8 @@
       "points": [
         "The PM recalls people sharing what they learned and motivating one another.",
         "Keeping up with an unfamiliar stack also created pressure to keep studying."
-      ]
+      ],
+      "topic": "Results and limits"
     },
     {
       "start": 2941,
@@ -342,7 +349,8 @@
         "The speakers recall testing difficulties when React and jQuery followed different lifecycles.",
         "Asked whether they would pick Go again, they considered the architecture and the team’s experience.",
         "One answer favored familiar Java for a critical monolith while leaving room for other languages in separate services."
-      ]
+      ],
+      "topic": "Q&A"
     }
   ]
 }

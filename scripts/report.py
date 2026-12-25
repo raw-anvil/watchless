@@ -72,7 +72,7 @@ def validate_notes(chapter, number):
     points = chapter.get("points", [])
     if not isinstance(points, list) or any(not has_text(item) for item in points):
         raise ValueError(f"Chapter {number}: expected nonempty text in points")
-    for field in ("summary", "highlight"):
+    for field in ("summary", "highlight", "topic"):
         if field in chapter and not has_text(chapter[field]):
             raise ValueError(f"Chapter {number}: invalid {field}")
     if not has_text(chapter.get("title")) or not (points or chapter.get("summary")):
@@ -148,11 +148,14 @@ def group_speech(chapters, segments):
     return groups
 
 
-def figure(out, f, caption, offset):
+def figure(out, f, caption, offset, source):
+    captured = offset + f["time"]
+    dest = link(source, captured)
+    at = f'<a href="{esc(dest)}">{stamp(captured)} ↗</a>' if dest else stamp(captured)
     data = base64.b64encode((out / f["file"]).read_bytes()).decode("ascii")
     return f"""<figure><label><input type="checkbox" aria-label="{esc(caption)}">
 <img loading="lazy" alt="{esc(caption)}" src="data:image/webp;base64,{data}"></label>
-<figcaption>{stamp(offset + f["time"])} · {esc(caption)}</figcaption></figure>"""
+<figcaption>{at} · {esc(caption)}</figcaption></figure>"""
 
 
 def write_html(file, out, doc, meta, frames, groups):
@@ -162,20 +165,34 @@ def write_html(file, out, doc, meta, frames, groups):
     chapters = doc["chapters"]
     offset = meta.get("offset", 0)
     css = Path(__file__).with_name("notes.css").read_text(encoding="utf-8")
+    script = Path(__file__).with_name("reader.js").read_text(encoding="utf-8")
+    brief, search = {
+        "ko": ("30초 요약", "본문 검색"),
+        "ja": ("30秒で読む", "検索"),
+    }.get(lang, ("30-second brief", "Search notes"))
     file.write(f"""<!doctype html>
 <html lang="{esc(lang)}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>{title}</title><style>{css}</style></head>
 <body><header><small>WATCHLESS　/　{stamp(meta["duration"])}　/　{len(chapters):02}</small>
-<h1>{title}</h1><p>{esc(doc["summary"])}</p>""")
+<h1>{title}</h1><small>{brief}</small><p>{esc(doc["summary"])}</p>""")
     items = [
         f'<li><a href="#c{i}"><time>{at}</time><span>{esc(text)}</span></a></li>'
         for i, at, text in highlights(chapters, offset)
     ]
     if items:
         file.write('<ul class="highlights">' + "".join(items) + "</ul>")
-    file.write("</header><main><nav>")
+    topics = [
+        f'<a href="#c{i}">{esc(c["topic"])}</a>'
+        for i, c in enumerate(chapters, 1)
+        if "topic" in c
+    ]
+    if topics:
+        file.write('<div class="topics">' + "".join(topics) + "</div>")
+    file.write(
+        f'</header><main><nav><label hidden><input type="search" placeholder="{search}  /" aria-label="{search}"><span>J ↓  K ↑  Esc × <output></output></span></label>'
+    )
     for i, c in enumerate(chapters, 1):
         file.write(
             f'<a href="#c{i}"><time>{stamp(offset + c["start"])}</time> {esc(c["title"])}</a>'
@@ -185,9 +202,14 @@ def write_html(file, out, doc, meta, frames, groups):
         t = offset + c["start"]
         dest = link(meta["source"], t)
         time = f'<a href="{esc(dest)}">{stamp(t)} ↗</a>' if dest else stamp(t)
-        file.write(f'<section id="c{i}"><time>{time}</time><h2>{esc(c["title"])}</h2>')
+        topic = f"<small>{esc(c['topic'])}</small><br>" if "topic" in c else ""
+        file.write(
+            f'<section id="c{i}">{topic}<time>{time}</time><h2>{esc(c["title"])}</h2>'
+        )
         if c["frame"] is not None:
-            file.write(figure(out, frames[c["frame"]], c["caption"], offset))
+            file.write(
+                figure(out, frames[c["frame"]], c["caption"], offset, meta["source"])
+            )
         if "summary" in c:
             file.write(f"<p>{esc(c['summary'])}</p>")
         if c.get("points"):
@@ -203,7 +225,9 @@ def write_html(file, out, doc, meta, frames, groups):
                 )
             file.write("</details>")
         file.write("</section>")
-    file.write("</div></main></body></html>")
+    file.write(
+        f"</div></main><script type='text/javascript'>{script}</script></body></html>"
+    )
 
 
 def write_bundle(out, doc, meta, frames, groups):
@@ -215,6 +239,8 @@ def write_bundle(out, doc, meta, frames, groups):
     if lines[-1]:
         lines.append("")
     for i, (c, segments) in enumerate(zip(doc["chapters"], groups), 1):
+        if "topic" in c:
+            lines += ["## " + md(c["topic"]), ""]
         if "highlight" in c:
             lines += [f'<a id="c{i}"></a>', ""]
         t = offset + c["start"]

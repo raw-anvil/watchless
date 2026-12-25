@@ -34,3 +34,11 @@ section li::marker { color: #16665b; }
 @media (max-width: 480px) {
   .highlights a { grid-template-columns: 1fr; gap: 0; }
 }
+[hidden] { display: none !important; }
+nav a[aria-current] { background:#d7ece3; padding-left:.6rem; font-weight:650; }
+nav label { display:grid; position:sticky; top:0; background:#faf9f5; padding-bottom:.5em; font-size:13px; color:#45645d; }
+nav input { width:100%; min-width:0; font:inherit; font-size:16px; padding:.55em; border:1px solid #9eb4ac; border-radius:6px; }
+nav output { float:right; }
+.topics { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.4rem; }
+.topics a { padding:.25rem .65rem; border:1px solid #a6c2b6; border-radius:1rem; text-decoration:none; font-size:.9rem; }
+.topics a:hover { background:#d7ece3; }
