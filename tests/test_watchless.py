@@ -13,6 +13,29 @@ from visuals import frames
 
 
 class Watchless(unittest.TestCase):
+    def test_partial_cache_is_not_reused(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            w.save(out / "evidence.json", {"key": "k", "frames": [{"file": "a.webp"}]})
+            self.assertFalse(w.reusable(out, "other"))
+            w.save(out / "transcript.json", [{"start": 0, "text": "hi"}])
+            for name in ("timeline.txt", "a.webp", "sheet-001.jpg"):
+                (out / name).write_bytes(b"data")
+            self.assertTrue(w.reusable(out, "k"))
+            for name in ("transcript.json", "timeline.txt", "a.webp", "sheet-001.jpg"):
+                path = out / name
+                data = path.read_bytes()
+                path.unlink()
+                with (
+                    self.subTest(name=name),
+                    self.assertRaisesRegex(ValueError, "new output directory"),
+                ):
+                    w.reusable(out, "k")
+                path.write_bytes(data)
+            (out / "transcript.json").write_text("[]")
+            with self.assertRaisesRegex(ValueError, "Empty evidence"):
+                w.reusable(out, "k")
+
     def test_collection(self):
         html = '<li>발표 영상: <a href="http://tv.naver.com/v/1">A</a><a href="https://youtu.be/test">B</a></li><video><source src="/next.mp4"></video>'
         self.assertEqual(

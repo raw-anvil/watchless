@@ -62,9 +62,13 @@ def frames(video, out, step):
     return picks, round(end + frame_duration, 2)
 
 
+def sheet_batches(out, picks):
+    for index, offset in enumerate(range(0, len(picks), 12), 1):
+        yield out / f"sheet-{index:03d}.jpg", picks[offset : offset + 12]
+
+
 def contact_sheets(out, picks):
-    for offset in range(0, len(picks), 12):
-        batch = picks[offset : offset + 12]
+    for path, batch in sheet_batches(out, picks):
         sheet = Image.new("RGB", (960, 212 * ((len(batch) + 2) // 3)), "#111827")
         draw = ImageDraw.Draw(sheet)
         for i, f in enumerate(batch):
@@ -78,4 +82,4 @@ def contact_sheets(out, picks):
                     fill="white",
                     font_size=17,
                 )
-        sheet.save(out / f"sheet-{offset // 12 + 1:03d}.jpg", quality=87)
+        sheet.save(path, quality=87)
