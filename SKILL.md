@@ -21,6 +21,8 @@ uv run --python 3.11 "$SCRIPT" prepare "$SOURCE" -o "$NOTES"
 - Prefer the default base model. Use `--language ko` only when the audio language is known to be Korean, independent of the requested output language. Use `--model small` for difficult audio. Retry fast slides with `--step 0.5` in a new directory. Deno on PATH helps YouTube extraction. If blocked, explain the exact blocker and request a permitted file or alternate public URL.
 - For a public page, do not publish signed media URLs or credentials. Do not upload recordings. Use only the relevant frames and text in the agent's context.
 
+Choose `prepare --mode code` for terminals and editors with small local changes, `--mode slides` for slide decks, `--mode demo` for a moving UI, or leave the default for mixed recordings. Code and demo modes sample every half second unless overridden. On interruption retry with the exact same output directory and settings. Completed frame selection and speech chunks are reused for identical media. Do not publish partial directories.
+
 ## Review both channels
 
 Read timeline.txt and evidence.json, and **view** the numbered sheet-*.jpg contact sheets. For long recordings work through consecutive time ranges, keeping short notes on the evidence for each. Inspect the selected full-size assets for legibility, especially code, charts and terminal output. If unable to view images, disclose that limitation and do not invent captions.

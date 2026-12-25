@@ -15,7 +15,16 @@ def save_frame(frame, path):
     )
 
 
-def frames(video, out, step):
+def changed(current, previous, mode):
+    diff = np.abs(current - previous)
+    if mode == "code":
+        # A text edit may affect only a few pixels of the entire screen.
+        tiles = diff.reshape(9, 6, 12, 8, 3).mean(axis=(1, 3, 4))
+        return tiles.max() >= 14 or diff.mean() >= 2
+    return diff.mean() >= {"auto": 3, "slides": 2, "demo": 1.5}[mode]
+
+
+def frames(video, out, step, mode="auto"):
     (out / "assets").mkdir()
     picks = []
     last = selected = None
@@ -50,9 +59,11 @@ def frames(video, out, step):
                 continue
             if selected is not None:
                 age = t - picks[-1]["time"]
-                if tick - selected_tick < 2 or (moving and age < 8):
+                if tick - selected_tick < 2 or (
+                    moving and age < (2 if mode == "demo" else 8)
+                ):
                     continue
-                if np.abs(thumb - selected).mean() < 3:
+                if not changed(thumb, selected, mode):
                     continue
             selected_tick = tick
             selected = thumb

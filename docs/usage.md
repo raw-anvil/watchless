@@ -13,6 +13,12 @@ The first run downloads Python dependencies and the selected Whisper model. Appl
 
 Use only recordings you have permission to process. Source links and transcripts can contain sensitive information. Review the output before sharing. This local tool is for trusted inputs, not a public URL-fetching service. Temporary downloads are discarded after processing. Reusing the same output directory with matching input and settings reuses evidence. Choose a fresh directory for updated content.
 
+## Long recordings and capture modes
+
+Use `prepare --mode slides` for smaller slide differences, `--mode code` for local edits or `--mode demo` for fast UI transitions. Mixed content defaults to `auto`. Code and demo default to 0.5-second sampling. More sensitive settings can capture extra cursor motion.
+
+Audio is processed in 300-second chunks by default. Adjust with `--chunk-seconds` (30–1800). A hard cut may split speech, so review boundary phrases. Retrying the same prepare command downloads remote media again, verifies the file fingerprint, then reuses finished frame selection and completed transcript chunks. An interrupted frame pass starts over. The hidden sibling directory `.<output>.watchless-*` contains private intermediate files until success. Remove it if abandoning a run. Use a separate output per concurrent job.
+
 ## Chapter depth
 
 The agent chooses boundaries from changes in subject, evidence and demonstration state. A short code walkthrough can warrant separate chapters for the implementation and its output. Repeated slides can share one chapter. Use a brief overview for a quick read and keep the full outline underneath.
