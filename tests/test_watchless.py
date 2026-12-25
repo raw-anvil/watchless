@@ -42,6 +42,29 @@ class Watchless(unittest.TestCase):
         with self.assertRaises(ValueError):
             report.link("javascript:alert(1)", 0)
 
+    def test_chapter_links_replace_original_position(self):
+        cases = [
+            ("https://youtu.be/x?t=90&t=10", "https://youtu.be/x?t=5s"),
+            ("https://youtu.be/x#?t=90", "https://youtu.be/x?t=5s"),
+            (
+                "https://www.youtube.com/watch?v=x&start=8&list=abc#t=4",
+                "https://www.youtube.com/watch?v=x&list=abc&t=5s",
+            ),
+            (
+                "https://www.youtube.com/embed/x?start=9",
+                "https://www.youtube.com/embed/x?start=5",
+            ),
+            (
+                "https://player.vimeo.com/video/42#t=90",
+                "https://player.vimeo.com/video/42#t=5",
+            ),
+            ("https://example.org/watch?t=90", "https://example.org/watch?t=90"),
+        ]
+        for source, expected in cases:
+            with self.subTest(source=source):
+                self.assertEqual(report.link(source, 5.8), expected)
+                self.assertEqual(report.link(expected, 5.8), expected)
+
     def test_scene_change(self):
         with tempfile.TemporaryDirectory() as d:
             folder = Path(d)

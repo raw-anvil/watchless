@@ -7,7 +7,7 @@ import math
 import re
 import zipfile
 from pathlib import Path
-from urllib.parse import quote, urlsplit
+from urllib.parse import parse_qsl, quote, urlencode, urlsplit
 
 
 def stamp(t):
@@ -31,11 +31,22 @@ def link(url, t):
         "youtu.be",
         "m.youtube.com",
     ):
-        return url.split("#")[0] + ("&" if "?" in url else "?") + f"t={int(t)}s"
-    if parsed.hostname == "vimeo.com" or parsed.path.lower().endswith(
-        (".mp4", ".webm", ".mov")
-    ):
-        return url.split("#")[0] + f"#t={int(t)}"
+        params = [
+            (key, value)
+            for key, value in parse_qsl(parsed.query, keep_blank_values=True)
+            if key not in {"t", "start", "time_continue"}
+        ]
+        if parsed.path.startswith("/embed/"):
+            params.append(("start", str(int(t))))
+        else:
+            params.append(("t", f"{int(t)}s"))
+        return parsed._replace(query=urlencode(params), fragment="").geturl()
+    if parsed.hostname in {
+        "vimeo.com",
+        "www.vimeo.com",
+        "player.vimeo.com",
+    } or parsed.path.lower().endswith((".mp4", ".webm", ".mov")):
+        return parsed._replace(fragment=f"t={int(t)}").geturl()
     return url
 
 
