@@ -58,7 +58,7 @@ Use `-a codex claude-code` for both agents. Add `-g` for a global install. You c
 Ask for **a shareable HTML file** to omit source links and transcript blocks. Check the screenshots and written notes before sending it. [First-run checks](docs/usage.md) · [Evaluation and limitations](docs/evaluation.md)
 
 - **Skim** the takeaways and jump to the chapter behind each one.
-- **Inspect** the original frame at full size and expand the transcript when included. The D2 demo shares summaries only.
+- **Inspect** the original frame at full size and expand the transcript when included. The D2 demo includes summaries and separate interpretations, with no raw transcript.
 - **Replay** a moment using its timestamp when the source player supports seeking.
 
 ## Sources and privacy
