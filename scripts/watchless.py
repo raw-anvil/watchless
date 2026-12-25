@@ -12,6 +12,7 @@
 import argparse
 import hashlib
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -53,7 +54,16 @@ def arguments():
             p.add_argument(
                 "--language", help="Spoken language code, e.g. ko. Default: detect"
             )
-            p.add_argument("--step", type=float, default=1.0)
+            p.add_argument(
+                "--mode", choices=["auto", "slides", "code", "demo"], default="auto"
+            )
+            p.add_argument("--step", type=float)
+            p.add_argument(
+                "--chunk-seconds",
+                type=int,
+                default=300,
+                help="Audio checkpoint interval, 30–1800 seconds",
+            )
     r = subs.add_parser("render")
     r.add_argument("out", type=Path)
     r.add_argument(
@@ -100,19 +110,51 @@ def reusable(out, key):
     return True
 
 
+def transcribe_parts(video, args, tmp, cache, duration):
+    from speech import transcribe
+
+    language = args.language
+    result = []
+    for start in range(0, math.ceil(duration), args.chunk_seconds):
+        part = cache / f"speech-{start}.json"
+        stop = min(duration, start + args.chunk_seconds)
+        if part.exists():
+            print(f"Reusing speech at {stamp(start)}", flush=True)
+            detected, segments = load(part)
+        else:
+            print(f"Transcribing {stamp(start)}–{stamp(stop)}", flush=True)
+            detected, segments = transcribe(
+                video, args.model, language, tmp, start, stop - start
+            )
+            save(part, [detected, segments])
+        if segments and not language:
+            language = detected
+        for row in segments:
+            begin = max(start, round(start + row["start"], 2))
+            end = min(stop, round(start + row["end"], 2))
+            if begin < end:
+                result.append(dict(row, start=begin, end=end))
+    return language, result
+
+
 def prepare(args, group, tmp):
     from acquire import fetch
     from discovery import web
-    from speech import transcribe
     from visuals import frames
 
+    if args.step is None:
+        args.step = 0.5 if args.mode in ("code", "demo") else 1.0
+    if not 30 <= args.chunk_seconds <= 1800:
+        raise ValueError("Use --chunk-seconds between 30 and 1800")
     if not 0.2 <= args.step <= 30:
         raise ValueError("Use --step between 0.2 and 30 seconds")
     out = args.out.resolve()
     key = hashlib.sha256(
         json.dumps(
             [
-                "preview-v3",
+                "preview-v4",
+                args.mode,
+                args.chunk_seconds,
                 group,
                 args.model,
                 args.language,
@@ -127,35 +169,49 @@ def prepare(args, group, tmp):
     if out.exists():
         raise ValueError("Use a new output directory for new input or settings")
     out.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=out.parent) as stage:
-        work = Path(stage) / "notes"
-        work.mkdir()
-        video, title, url = fetch(group, tmp)
+    video, title, url = fetch(group, tmp)
+    with video.open("rb") as stream:
+        fingerprint = hashlib.file_digest(stream, "sha256").hexdigest()
+    cache = out.parent / f".{out.name}.watchless-{key[:16]}-{fingerprint[:16]}"
+    cache.mkdir(mode=0o700, exist_ok=True)
+    manifest = cache / "selected.json"
+    work = cache / "notes"
+    if manifest.is_file() and work.is_dir():
+        picks, duration = load(manifest)
+        print("Reusing selected frames", flush=True)
+    else:
         print("Selecting frames...", flush=True)
-        picks, duration = frames(video, work, args.step)
-        print("Transcribing...", flush=True)
-        lang, segs = transcribe(video, args.model, args.language, tmp)
-        if not segs:
-            raise ValueError("No speech detected")
-        save(work / "transcript.json", segs)
-        save(
-            work / "evidence.json",
-            {
-                "key": key,
-                "title": title,
-                "source": url,
-                "duration": duration,
-                "language": lang,
-                "model": args.model,
-                "frames": picks,
-            },
-        )
-        (work / "timeline.txt").write_text(
-            "\n".join(f"{stamp(s['start'])}  {s['text']}" for s in segs),
-            encoding="utf-8",
-        )
-        work.rename(out)
-        print(out, len(picks), "frames", len(segs), "segments")
+        with tempfile.TemporaryDirectory(dir=cache) as stage:
+            staging = Path(stage)
+            picks, duration = frames(video, staging, args.step, args.mode)
+            save(manifest, [picks, duration])
+            staging.rename(work)
+    lang, segs = transcribe_parts(video, args, tmp, cache, duration)
+    if not segs:
+        raise ValueError("No speech detected")
+    save(work / "transcript.json", segs)
+    save(
+        work / "evidence.json",
+        {
+            "key": key,
+            "title": title,
+            "source": url,
+            "duration": duration,
+            "language": lang,
+            "model": args.model,
+            "frames": picks,
+        },
+    )
+    (work / "timeline.txt").write_text(
+        "\n".join(f"{stamp(s['start'])}  {s['text']}" for s in segs),
+        encoding="utf-8",
+    )
+    work.rename(out)
+    print(out, len(picks), "frames", len(segs), "segments")
+    for part in cache.glob("speech-*.json"):
+        part.unlink()
+    manifest.unlink()
+    cache.rmdir()
 
 
 def cli():

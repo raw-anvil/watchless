@@ -3,18 +3,31 @@
 import platform
 import subprocess
 import sys
+from functools import lru_cache
 
 
-def transcribe(video, model, language, folder):
+@lru_cache(maxsize=1)
+def cpu_engine(model):
+    from faster_whisper import WhisperModel
+
+    return WhisperModel(model, device="cpu", compute_type="int8")
+
+
+def transcribe(video, model, language, folder, start, length):
     wav = folder / "audio.wav"
     subprocess.run(
         [
             "ffmpeg",
             "-nostdin",
+            "-y",
             "-loglevel",
             "error",
+            "-ss",
+            str(start),
             "-i",
             str(video),
+            "-t",
+            str(length),
             "-vn",
             "-ar",
             "16000",
@@ -44,9 +57,7 @@ def transcribe(video, model, language, folder):
             for s in result["segments"]
             if s["text"].strip()
         ]
-    from faster_whisper import WhisperModel
-
-    engine = WhisperModel(model, device="cpu", compute_type="int8")
+    engine = cpu_engine(model)
     segments, info = engine.transcribe(
         str(wav), language=language, condition_on_previous_text=False
     )
