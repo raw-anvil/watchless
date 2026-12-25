@@ -3,7 +3,7 @@ from pathlib import Path
 from unittest import TestCase
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from discovery import discover, provider
+from discovery import browser_candidates, discover, provider
 from report import group_speech
 
 
@@ -33,6 +33,22 @@ class SourceTests(TestCase):
         self.assertEqual(
             discover(html, "https://conf.example/"),
             [["https://conf.example/a.mpd", "https://conf.example/viewer"]],
+        )
+
+    def test_browser_keeps_mixed_players(self):
+        file = "https://example.org/demo.mp4"
+        player = "https://example.org/player"
+        mirror = "https://example.org/demo.webm"
+        stream = "https://example.org/live.m3u8"
+        groups = [[player], [file, mirror], [player], [mirror]]
+        self.assertEqual(
+            browser_candidates(groups, {file: "media"}), [[file, mirror], [player]]
+        )
+        self.assertEqual(
+            browser_candidates(
+                groups, {stream: "manifest", "https://example.org/chunk": "media"}
+            ),
+            [[file, mirror], [stream], [player]],
         )
 
     def test_registry(self):
