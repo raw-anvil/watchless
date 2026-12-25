@@ -4,16 +4,16 @@
 
 **[▶ Explore the NAVER D2 talk](https://raw-anvil.github.io/watchless/)** · [Open the HTML notes](https://raw-anvil.github.io/watchless/examples/d2-go/index.en.html) · [Install](#install) · [한국어](README.ko.md)
 
-### A 57-minute engineering talk in seven scenes
+### A 57-minute engineering talk, topic by topic
 
 [NAVER D2](https://d2.naver.com/news/9972986) · [Adopting Go on a live project](https://www.youtube.com/watch?v=B5WKKyPkJxc) · 도경태 and 김기훈 (Samsung SDS) · May 2017
 
 How did a Java team learn Go while shipping on a deadline? Click either frame to open the corresponding notes.
 
 <!-- demo:start -->
-| 25:51 · From commit to AWS | 49:08 · Why the slide says two days and the speaker says three |
+| 25:50 · From commit to AWS | 49:08 · Why the slide says two days and the speaker says three |
 | --- | --- |
-| [![The diagram connects Git and Jenkins to the test, build and deployment steps on AWS.](examples/d2-go/assets/0081.webp)](https://raw-anvil.github.io/watchless/examples/d2-go/index.en.html#c4) | [![The chart title gives the ACT average as two days.](examples/d2-go/assets/0136.webp)](https://raw-anvil.github.io/watchless/examples/d2-go/index.en.html#c7) |
+| [![The diagram connects Git and Jenkins to the test, build and deployment steps on AWS.](examples/d2-go/assets/0111.webp)](https://raw-anvil.github.io/watchless/examples/d2-go/index.en.html#c16) | [![The chart title gives the ACT average as two days.](examples/d2-go/assets/0185.webp)](https://raw-anvil.github.io/watchless/examples/d2-go/index.en.html#c31) |
 | Follow a commit through Jenkins tests and a binary swap on AWS. | Two days was the ACT average. This project took about three days per story. |
 <!-- demo:end -->
 
@@ -32,7 +32,7 @@ npx skills add raw-anvil/watchless --skill watchless -a codex
 ```
 
 ```text
-$watchless https://www.youtube.com/watch?v=B5WKKyPkJxc Explain the deployment pipeline and lead time chart in English HTML with real frames.
+$watchless https://www.youtube.com/watch?v=B5WKKyPkJxc Make illustrated English HTML notes covering each topic, code example, test result and Q&A.
 ```
 
 ### Claude Code
@@ -42,7 +42,7 @@ npx skills add raw-anvil/watchless --skill watchless -a claude-code
 ```
 
 ```text
-/watchless https://www.youtube.com/watch?v=B5WKKyPkJxc Explain the deployment pipeline and lead time chart in English HTML with real frames.
+/watchless https://www.youtube.com/watch?v=B5WKKyPkJxc Make illustrated English HTML notes covering each topic, code example, test result and Q&A.
 ```
 
 Use `-a codex claude-code` for both agents. Add `-g` for a global install. You can also supply a local recording path.

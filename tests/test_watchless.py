@@ -104,6 +104,17 @@ class Watchless(unittest.TestCase):
                 container.mux(packet)
         return video
 
+    def test_content_review_distinguishes_cuts_from_topics(self):
+        chapters = [{"start": 0}, {"start": 120}, {"start": 240}]
+        meta = {
+            "duration": 360,
+            "frames": [{"time": t} for t in [0, 2, 4, 6, 8, 120, 140, 160, 180, 200]],
+        }
+        groups = [[{"text": "x" * 500}], [{"text": "x" * 500}], [{"text": "x" * 2500}]]
+        hints = list(report.review_spans(chapters, meta, groups))
+        self.assertEqual([s[:8] for s in hints], ["00:02:00", "00:04:00"])
+        self.assertFalse(list(report.review_spans(chapters, meta, [[], [], []])))
+
     def test_fast_slides(self):
         with tempfile.TemporaryDirectory() as d:
             folder = Path(d)

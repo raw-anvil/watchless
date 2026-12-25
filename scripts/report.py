@@ -5,7 +5,9 @@ import html
 import json
 import math
 import re
+import sys
 import zipfile
+from itertools import pairwise
 from pathlib import Path
 from urllib.parse import parse_qsl, quote, urlencode, urlsplit
 
@@ -253,6 +255,18 @@ def write_bundle(out, doc, meta, frames, groups):
             archive.write(out / name, name)
 
 
+def review_spans(chapters, meta, groups):
+    """Flag dense chapters for human/agent review, without imposing a chapter quota."""
+    images = group_speech(chapters, [{"start": f["time"]} for f in meta["frames"]])
+    ends = [c["start"] for c in chapters[1:]] + [meta["duration"]]
+    for chapter, end, speech, shots in zip(chapters, ends, groups, images):
+        # Count bursts of cuts as one cue, not one topic per candidate frame.
+        cues = sum(b["start"] - a["start"] >= 12 for a, b in pairwise(shots))
+        spoken = sum(len(s.get("text", "").strip()) for s in speech)
+        if (cues >= 4 and spoken >= 350) or spoken >= 2400:
+            yield f"{stamp(chapter['start'])}–{stamp(end)}: {cues} visual breaks, {spoken} transcript characters"
+
+
 def render(out, bundle=False):
     def load(name):
         return json.loads((out / name).read_text(encoding="utf-8"))
@@ -261,6 +275,8 @@ def render(out, bundle=False):
     doc = load("chapters.json")
     frames = validate(doc, meta, out)
     groups = group_speech(doc["chapters"], load("transcript.json"))
+    for span in review_spans(doc["chapters"], meta, groups):
+        print(f"Review for missed topics: {span}", file=sys.stderr)
     temp = out / "index.html.tmp"
     with temp.open("w", encoding="utf-8") as file:
         write_html(file, out, doc, meta, frames, groups)
