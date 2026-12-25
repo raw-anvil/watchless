@@ -1,5 +1,5 @@
 const korean = new URLSearchParams(location.search).get("lang") === "ko";
-const video = document.querySelector("video");
+const video = document.querySelector("video:not(#clip)");
 const folder = video ? "examples/queue" : "examples/d2-go";
 const suffix = korean ? "" : ".en";
 const list = document.querySelector("#chapters");
@@ -77,7 +77,7 @@ function showTalk(chapters, meta) {
     };
   });
   picker.onchange = () => list.children[picker.selectedIndex].click();
-  window.addEventListener("hashchange", select);
+  window.addEventListener("hashchange", () => { if (location.hash.startsWith("#c") && location.hash !== "#compare") select(); });
   select();
   if (/^#c[0-9]+$/.test(location.hash)) {
     document.querySelector("#demo").scrollIntoView();

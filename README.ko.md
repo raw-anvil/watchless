@@ -4,6 +4,8 @@
 
 **[▶ D2 발표 데모](https://raw-anvil.github.io/watchless/?lang=ko)** · [전체 HTML 열기](https://raw-anvil.github.io/watchless/examples/d2-go/index.html) · [설치](#설치) · [English](README.md)
 
+[개발 실습 · 가상 인터뷰 · 산책 안내 영상과 노트 비교](https://raw-anvil.github.io/watchless/?lang=ko#compare)
+
 ### 57분짜리 기술 발표를 주제별로 읽기
 
 [네이버 D2](https://d2.naver.com/news/9972986) · [Go를 프로젝트에 적용한다는 것은](https://www.youtube.com/watch?v=B5WKKyPkJxc) · 도경태, 김기훈 (삼성SDS) · 2017년 5월

@@ -80,3 +80,17 @@ aside p { color: #c9dfdb; font-size: .88rem; }
     font: 600 .9rem system-ui, sans-serif;
   }
 }
+.talk-link { display:inline-block; margin:.6rem; }
+#compare { padding:2rem 0; border-top:1px solid #cdd6cd; }
+#compare h2 { color:inherit; font-size:clamp(1.6rem,3.2vw,2.25rem); margin:.8rem 0; }
+#compare p { margin:.5rem 0 1.2rem; }
+#samples { display:flex; gap:.6rem; flex-wrap:wrap; margin-bottom:1.4rem; }
+#samples button { padding:.45rem .85rem; font-size:.9rem; border:1px solid #90aaa0; border-radius:18px; }
+#samples button[aria-pressed=true] { background:#106655; color:white; }
+#clip { margin-top:.7rem; display:block; }
+#compare article { background:#edf3ee; border-radius:14px; padding:1.1rem; }
+#compare b { font-size:.85rem; color:#106655; }
+#sample-title { margin:.5rem 0; }
+#steps { display:grid; margin-bottom:.65rem; }
+#steps button { font-size:.94rem; text-align:left; padding:.65rem; border-radius:6px; }
+#steps button[aria-current=true] { background:white; box-shadow:inset 3px 0 #106655; }

@@ -25,6 +25,36 @@ class Examples(unittest.TestCase):
 
         self.assertEqual(timeline("chapters.json"), timeline("chapters.en.json"))
 
+    def test_gallery_sources_match_notes(self):
+        import av
+        from bs4 import BeautifulSoup
+
+        root = Path(__file__).resolve().parents[1]
+        page = BeautifulSoup((root / "index.html").read_text(), "html.parser")
+        samples = page.select("[data-sample]")
+        self.assertGreaterEqual(len(samples), 3)
+        for button in samples:
+            sample = root / "examples" / button["data-sample"]
+            with (
+                self.subTest(sample=sample.name),
+                av.open(str(sample / "talk.mp4")) as video,
+            ):
+                self.assertTrue(video.streams.audio and video.streams.video)
+                duration = video.duration / av.time_base
+                evidence = json.loads((sample / "evidence.json").read_text())
+                self.assertAlmostEqual(duration, evidence["duration"], delta=0.2)
+                cues = (sample / "talk.vtt").read_text().count("-->")
+                for lang in ["", ".en"]:
+                    doc = json.loads((sample / f"chapters{lang}.json").read_text())
+                    self.assertEqual(len(doc["chapters"]), cues)
+                    for chapter, frame in zip(
+                        doc["chapters"], evidence["frames"], strict=True
+                    ):
+                        self.assertAlmostEqual(
+                            chapter["start"], frame["time"], delta=0.5
+                        )
+                        self.assertEqual(chapter["frame"], frame["id"])
+
     def test_demo_frames_match_recording(self):
         import tempfile
 
