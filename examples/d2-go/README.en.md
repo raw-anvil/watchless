@@ -2,6 +2,12 @@
 
 NAVER D2 Tech Talk · 도경태 and 김기훈, Samsung SDS · May 2017 To meet a deadline while learning Go, the team limited the switch to one module. Early reviews shared knowledge but made one person responsible for every merge. Stories took about three days to ship against an ACT average of two. The PM accepted that learning cost. The comparison does not show that Go was faster.
 
+**Limits** Two days is the ACT average, not this team's pre-Go baseline. The clock also excludes the PM’s work clarifying stories before developers pick them up.
+
+**Note author’s suggested check** Compare similar stories from initial planning to release. Separate time spent clarifying requirements from time waiting for review to see where work moved.
+
+Evidence · [00:17:04](#c11) · [00:49:01](#c31) · [00:50:43](#c33)
+
 - [00:25:42](#c16) Follow a commit through Jenkins tests and a binary swap on AWS.
 - [00:49:01](#c31) Two days was the ACT average. This project took about three days per story.
 
@@ -103,6 +109,8 @@ NAVER D2 Tech Talk · 도경태 and 김기훈, Samsung SDS · May 2017 To meet a
 - The speaker describes gradually replacing pieces of functionality rather than switching everything over at once.
 
 ## Collaboration
+
+<a id="c11"></a>
 
 ## [00:17:04](https://www.youtube.com/watch?v=B5WKKyPkJxc&t=1024s) · One reviewer for every merge
 
@@ -332,6 +340,8 @@ NAVER D2 Tech Talk · 도경태 and 김기훈, Samsung SDS · May 2017 To meet a
 
 - The speaker tracked test coverage alongside a rise in throughput.
 - Reported coverage at the time was 93% for React and 100% for Go. Executing a line does not guarantee that it behaves correctly.
+
+<a id="c33"></a>
 
 ## [00:50:43](https://www.youtube.com/watch?v=B5WKKyPkJxc&t=3043s) · Why the stories got more detailed
 

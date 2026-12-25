@@ -36,6 +36,20 @@ The agent chooses boundaries from changes in subject, evidence and demonstration
 
 During rendering, the CLI flags sections with substantial speech and several visual changes, or a large amount of speech alone. Review the flagged sections for missing topics. These are heuristics, not a requirement to split on a timer. The public demos omit private working evidence, so review the original preparation directory before publishing.
 
+### A brief that stands alone
+
+For technical talks, pair the top-level summary with an optional `takeaway` object in chapters.json. For example, if chapters start at 0 and 125 seconds, add this field alongside `chapters`.
+
+```json
+{ "takeaway": {
+  "limit": "The migration was still in progress at the time of the talk.",
+  "check": "Verify that a fresh administrator session can connect after restart.",
+  "starts": [0, 125]
+} }
+```
+
+Use the actual start seconds in the notes, before any source offset. HTML and Markdown link to the corresponding chapters. The renderer checks references and required fields. The agent must check the claims against the talk. See [the complete talks review](evaluation.md).
+
 ## Source coverage
 
 | Input | Scope |
