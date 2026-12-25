@@ -233,14 +233,27 @@ def rendered_sources(url):
             raise ValueError("Browser could not load the public page") from e
         finally:
             browser.close()
-    candidates = [list(g) for g in dict.fromkeys(map(tuple, candidates))]
-    direct = [g for g in candidates if urlsplit(g[0]).path.lower().endswith(MEDIA)]
-    if direct:
-        return direct
-    if network:
-        manifests = [u for u, v in network.items() if v == "manifest"]
-        return [[u] for u in manifests or network if web(u)]
-    return candidates
+    return browser_candidates(candidates, network)
+
+
+def browser_candidates(candidates, network):
+    """Prioritize playable files without hiding other talks on the page."""
+    direct, players = [], []
+    seen = set()
+    for group in candidates:
+        urls = [url for url in group if url not in seen]
+        if not urls:
+            continue
+        seen.update(urls)
+        if any(urlsplit(url).path.lower().endswith(MEDIA) for url in urls):
+            direct.append(urls)
+        else:
+            players.append(urls)
+
+    # Prefer playlists over their individual network chunks.
+    manifests = [url for url, kind in network.items() if kind == "manifest"]
+    streams = [[url] for url in manifests or network if url not in seen and web(url)]
+    return direct + streams + players
 
 
 def sources(s, browser=False):
