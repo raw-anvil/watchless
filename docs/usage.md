@@ -4,6 +4,17 @@
 
 The first run downloads Python dependencies and the selected Whisper model. Apple Silicon uses MLX Whisper. Other platforms use faster-whisper on CPU. System FFmpeg is preferred, with imageio-ffmpeg as a fallback. Install full FFmpeg with ffprobe for formats that require it.
 
+## First-run check and sharing
+
+Run from the repository root or installed skill directory with uv on PATH.
+
+```sh
+uv run --python 3.11 scripts/watchless.py doctor
+uv run --python 3.11 scripts/watchless.py render NOTES --share
+```
+
+The first command checks imports and generates a short silent audio sample through FFmpeg. It does not fetch model weights or test remote access. The second requires authored notes. It writes only share.html, leaving existing exports alone. Send only that file after reviewing visible content. It still includes images and the author's text. No files are published automatically.
+
 ## What runs where
 
 1. The helper finds public embeds and direct links, or passes the URL to yt-dlp. It asks for one recording at a time.

@@ -51,6 +51,12 @@ Use `-a codex claude-code` for both agents. Add `-g` for a global install. You c
 
 ## Reading the notes
 
+### What would you measure before switching languages?
+
+[Two days vs. three](https://raw-anvil.github.io/watchless/examples/d2-go/index.en.html#c31) looks like a slowdown. But the two-day figure belongs to a different group. Seven chapters separate the note author’s interpretation from the talk so you can check the reasoning against the slide and timestamp.
+
+Ask for **a shareable HTML file** to omit source links and transcript blocks. Check the screenshots and written notes before sending it. [First-run checks](docs/usage.md) · [Evaluation and limitations](docs/evaluation.md)
+
 - **Skim** the takeaways and jump to the chapter behind each one.
 - **Inspect** the original frame at full size and expand the transcript when included. The D2 demo shares summaries only.
 - **Replay** a moment using its timestamp when the source player supports seeking.

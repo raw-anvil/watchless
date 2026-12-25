@@ -94,3 +94,7 @@ aside p { color: #c9dfdb; font-size: .88rem; }
 #steps { display:grid; margin-bottom:.65rem; }
 #steps button { font-size:.94rem; text-align:left; padding:.65rem; border-radius:6px; }
 #steps button[aria-current=true] { background:white; box-shadow:inset 3px 0 #106655; }
+
+#analysis { background: #eaf3ed; color: #183f36; padding: 1rem; border-left: 3px solid #218470; border-radius: 0 10px 10px 0; }
+#analysis strong { font-size: .85rem; }
+#analysis p { margin: .4rem 0 0; line-height: 1.65; }

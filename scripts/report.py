@@ -72,7 +72,7 @@ def validate_notes(chapter, number):
     points = chapter.get("points", [])
     if not isinstance(points, list) or any(not has_text(item) for item in points):
         raise ValueError(f"Chapter {number}: expected nonempty text in points")
-    for field in ("summary", "highlight", "topic"):
+    for field in ("summary", "highlight", "topic", "insight"):
         if field in chapter and not has_text(chapter[field]):
             raise ValueError(f"Chapter {number}: invalid {field}")
     if not has_text(chapter.get("title")) or not (points or chapter.get("summary")):
@@ -158,6 +158,12 @@ def figure(out, f, caption, offset, source):
 <figcaption>{at} · {esc(caption)}</figcaption></figure>"""
 
 
+def insight_label(doc):
+    return {"ko": "노트 작성자의 해석", "ja": "ノート作成者の考察"}.get(
+        doc.get("lang"), "Note author’s interpretation"
+    )
+
+
 def write_html(file, out, doc, meta, frames, groups):
     lang = doc.get("lang", "en")
     label = {"ko": "음성 전사", "ja": "文字起こし"}.get(lang, "Transcript")
@@ -217,6 +223,10 @@ def write_html(file, out, doc, meta, frames, groups):
             for point in c["points"]:
                 file.write(f"<li>{esc(point)}</li>")
             file.write("</ul>")
+        if "insight" in c:
+            file.write(
+                f"<aside class='insight'><strong>{insight_label(doc)}</strong><p>{esc(c['insight'])}</p></aside>"
+            )
         if segments:
             file.write(f"<details><summary>{label}</summary>")
             for s in segments:
@@ -265,6 +275,8 @@ def write_bundle(out, doc, meta, frames, groups):
         if c.get("points"):
             lines.extend("- " + md(point) for point in c["points"])
             lines.append("")
+        if "insight" in c:
+            lines += [f"> **{insight_label(doc)}**", ">", "> " + md(c["insight"]), ""]
         if segments:
             label = {"ko": "음성 전사", "ja": "文字起こし"}.get(
                 doc.get("lang"), "Transcript"
@@ -293,7 +305,7 @@ def review_spans(chapters, meta, groups):
             yield f"{stamp(chapter['start'])}–{stamp(end)}: {cues} visual breaks, {spoken} transcript characters"
 
 
-def render(out, bundle=False):
+def render(out, bundle=False, *, share=False):
     def load(name):
         return json.loads((out / name).read_text(encoding="utf-8"))
 
@@ -303,10 +315,15 @@ def render(out, bundle=False):
     groups = group_speech(doc["chapters"], load("transcript.json"))
     for span in review_spans(doc["chapters"], meta, groups):
         print(f"Review for missed topics: {span}", file=sys.stderr)
-    temp = out / "index.html.tmp"
+    target = out / ("share.html" if share else "index.html")
+    if share:
+        meta = {**meta, "source": None}
+        groups = [[] for _ in doc["chapters"]]
+        print("Review screenshots and written notes before sharing.", file=sys.stderr)
+    temp = target.with_suffix(".html.tmp")
     with temp.open("w", encoding="utf-8") as file:
         write_html(file, out, doc, meta, frames, groups)
-    temp.replace(out / "index.html")
+    temp.replace(target)
     if bundle:
         write_bundle(out, doc, meta, frames, groups)
-    print(out / "index.html")
+    print(target)

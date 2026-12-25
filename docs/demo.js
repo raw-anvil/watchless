@@ -27,11 +27,14 @@ function showTalk(chapters, meta) {
   const screen = document.querySelector("#screen");
   const picker = document.querySelector("#picker");
   document.querySelector("#count").textContent = chapters.length + (korean ? "개 주제" : " chapters");
-  const initial = chapters.findIndex(chapter => chapter.highlight);
+  const initial = Math.max(0, chapters.findIndex(chapter => chapter.insight && chapter.highlight));
   function select() {
     const requested = Number(location.hash.slice(2)) - 1;
     const index = chapters[requested] ? requested : initial;
     const chapter = chapters[index];
+    const analysis = document.querySelector("#analysis");
+    analysis.hidden = !chapter.insight;
+    analysis.querySelector("p").textContent = chapter.insight || "";
     const frame = meta.frames.find(item => item.id === chapter.frame);
     mark(index);
     picker.selectedIndex = index;

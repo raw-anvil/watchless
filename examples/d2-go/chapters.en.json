@@ -62,7 +62,8 @@
       "points": [
         "For one module of an AI platform, the team replaced Spring 3 and Angular 2 with Go and React. It kept MariaDB."
       ],
-      "topic": "Migration decision"
+      "topic": "Migration decision",
+      "insight": "One module limits the scope of the rollout, but it still changes two things. The UI moved to React at the same time. Track API latency separately from time spent building the UI before deciding which changes to carry over to the next module."
     },
     {
       "start": 571,
@@ -113,7 +114,8 @@
         "At first only one person could merge into the development branch. Every change went through review.",
         "As the codebase grew, the single reviewer became a bottleneck."
       ],
-      "topic": "Collaboration"
+      "topic": "Collaboration",
+      "insight": "A ten-minute review can hold up a morning change until evening if the reviewer checks once a day. Measure request to first response separately from first response to merge. If most of the delay comes before the first response, faster coding will do little for delivery."
     },
     {
       "start": 1149,
@@ -123,7 +125,8 @@
       "points": [
         "On a previous project the whole team shared one screen and rotated the keyboard every ten minutes.",
         "It helped resolve hard problems, but other work stopped. The speaker reserved it for short bursts."
-      ]
+      ],
+      "insight": "A queue of finished changes and a design nobody knows how to implement both look like stalled work. Try adding a reviewer for the queue. For an unresolved design, a short group session may justify interrupting everyone else."
     },
     {
       "start": 1251,
@@ -235,7 +238,8 @@
       "points": [
         "In the Java version the class explicitly declares the interface it implements.",
         "In Go, DonaldDuck has the Quack method required by Duck. It can be assigned to a Duck variable without an implements declaration."
-      ]
+      ],
+      "insight": "If a caller only reads from a store, it can define a one-method interface for that read. The test double then needs no write or delete methods. In the API test later in the talk, count how many methods the caller actually needs to replace."
     },
     {
       "start": 2446,
@@ -286,7 +290,8 @@
       "points": [
         "The Spring test configures the test environment and stubs dependency responses.",
         "The Go test double only needs to satisfy the interface the caller uses."
-      ]
+      ],
+      "insight": "A fake returning an empty result can test how the handler responds. It cannot tell you whether the real query selected the right rows. Decide which failure you need to catch before removing an integration test."
     },
     {
       "start": 2627,
@@ -318,7 +323,8 @@
         "Lead time ran from picking up a user story to releasing it. A major UI change was one reason for a spike.",
         "The speaker considered roughly three days reasonable given the learning curve. These figures do not establish a speedup from adopting Go."
       ],
-      "highlight": "Two days was the ACT average. This project took about three days per story."
+      "highlight": "Two days was the ACT average. This project took about three days per story.",
+      "insight": "Reading this as a rise from two days to three changes the comparison. Two days was never established as this team’s Java baseline. To estimate switching costs, compare similar stories from the same team and flag the ones that also involved a UI redesign."
     },
     {
       "start": 2985,
@@ -338,7 +344,8 @@
       "points": [
         "The PM wrote more precise stories so developers would not have to decipher requirements while learning a new stack.",
         "The closing recommendation is to decide as a team whether a technology should replace or complement an existing one."
-      ]
+      ],
+      "insight": "The clock starts when a developer picks up a story. Time the PM spent clarifying it beforehand falls outside that window. At the next retrospective, compare preparation time with the number of questions that interrupted implementation. A shorter development cycle may have moved work upstream."
     },
     {
       "start": 3134,

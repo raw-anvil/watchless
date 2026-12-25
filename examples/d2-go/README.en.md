@@ -62,6 +62,10 @@ NAVER D2 Tech Talk · 도경태 and 김기훈, Samsung SDS · May 2017 To meet a
 
 - For one module of an AI platform, the team replaced Spring 3 and Angular 2 with Go and React. It kept MariaDB.
 
+> **Note author’s interpretation**
+>
+> One module limits the scope of the rollout, but it still changes two things. The UI moved to React at the same time. Track API latency separately from time spent building the UI before deciding which changes to carry over to the next module.
+
 ## [00:09:31](https://www.youtube.com/watch?v=B5WKKyPkJxc&t=571s) · Which problem would Go solve?
 
 ![The PM lists questions about architecture, delivery speed and quality.](assets/0042.webp)
@@ -109,6 +113,10 @@ NAVER D2 Tech Talk · 도경태 and 김기훈, Samsung SDS · May 2017 To meet a
 - At first only one person could merge into the development branch. Every change went through review.
 - As the codebase grew, the single reviewer became a bottleneck.
 
+> **Note author’s interpretation**
+>
+> A ten-minute review can hold up a morning change until evening if the reviewer checks once a day. Measure request to first response separately from first response to merge. If most of the delay comes before the first response, faster coding will do little for delivery.
+
 ## [00:19:09](https://www.youtube.com/watch?v=B5WKKyPkJxc&t=1149s) · When to bring everyone to one screen
 
 ![The slide reflects on having someone with prior experience in the team.](assets/0097.webp)
@@ -117,6 +125,10 @@ NAVER D2 Tech Talk · 도경태 and 김기훈, Samsung SDS · May 2017 To meet a
 
 - On a previous project the whole team shared one screen and rotated the keyboard every ten minutes.
 - It helped resolve hard problems, but other work stopped. The speaker reserved it for short bursts.
+
+> **Note author’s interpretation**
+>
+> A queue of finished changes and a design nobody knows how to implement both look like stalled work. Try adding a reviewer for the queue. For an unresolved design, a short group session may justify interrupting everyone else.
 
 ## Tooling and deployment
 
@@ -222,6 +234,10 @@ NAVER D2 Tech Talk · 도경태 and 김기훈, Samsung SDS · May 2017 To meet a
 - In the Java version the class explicitly declares the interface it implements.
 - In Go, DonaldDuck has the Quack method required by Duck. It can be assigned to a Duck variable without an implements declaration.
 
+> **Note author’s interpretation**
+>
+> If a caller only reads from a store, it can define a one-method interface for that read. The test double then needs no write or delete methods. In the API test later in the talk, count how many methods the caller actually needs to replace.
+
 ## Testing and APIs
 
 ## [00:40:46](https://www.youtube.com/watch?v=B5WKKyPkJxc&t=2446s) · Starting concurrent work
@@ -269,6 +285,10 @@ NAVER D2 Tech Talk · 도경태 and 김기훈, Samsung SDS · May 2017 To meet a
 - The Spring test configures the test environment and stubs dependency responses.
 - The Go test double only needs to satisfy the interface the caller uses.
 
+> **Note author’s interpretation**
+>
+> A fake returning an empty result can test how the handler responds. It cannot tell you whether the real query selected the right rows. Decide which failure you need to catch before removing an integration test.
+
 ## [00:43:47](https://www.youtube.com/watch?v=B5WKKyPkJxc&t=2627s) · Where Go was already in use
 
 ![Docker, Kubernetes, etcd and InfluxDB appear on the slide.](assets/0176.webp)
@@ -300,6 +320,10 @@ NAVER D2 Tech Talk · 도경태 and 김기훈, Samsung SDS · May 2017 To meet a
 - Lead time ran from picking up a user story to releasing it. A major UI change was one reason for a spike.
 - The speaker considered roughly three days reasonable given the learning curve. These figures do not establish a speedup from adopting Go.
 
+> **Note author’s interpretation**
+>
+> Reading this as a rise from two days to three changes the comparison. Two days was never established as this team’s Java baseline. To estimate switching costs, compare similar stories from the same team and flag the ones that also involved a UI redesign.
+
 ## [00:49:45](https://www.youtube.com/watch?v=B5WKKyPkJxc&t=2985s) · Throughput and test coverage
 
 ![The slide gives an ACT average coverage of 88%.](assets/0191.webp)
@@ -317,6 +341,10 @@ NAVER D2 Tech Talk · 도경태 and 김기훈, Samsung SDS · May 2017 To meet a
 
 - The PM wrote more precise stories so developers would not have to decipher requirements while learning a new stack.
 - The closing recommendation is to decide as a team whether a technology should replace or complement an existing one.
+
+> **Note author’s interpretation**
+>
+> The clock starts when a developer picks up a story. Time the PM spent clarifying it beforehand falls outside that window. At the next retrospective, compare preparation time with the number of questions that interrupted implementation. A shorter development cycle may have moved work upstream.
 
 ## Q&amp;A
 
